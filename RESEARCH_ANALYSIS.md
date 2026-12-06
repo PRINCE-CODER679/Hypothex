@@ -1,196 +1,124 @@
-# HYPOTHEX — Research Analysis
+# HYPOTHEX — Consolidated Research Analysis (`RESEARCH_ANALYSIS.md`)
 
-> Research-driven electricity consumption intelligence for Indian households.
->
-> **Status:** Phase 1 — conceptual literature review completed (3/3 papers). Dataset audit, baseline reproduction, training and experimental validation are pending. No model performance results are claimed.
+> **Scope:** Verified literature analysis across **all six foundational research papers** supporting HYPOTHEX's dual-engine architecture (Papers 1–3 for **Engine 1: Advanced NILM Engine**; Papers 4–6 for **Engine 2: Low-Frequency Household Consumption Estimator**).  
+> **Primary Geographic Target:** Maharashtra, India (consumer-oriented Electricity Consumption Intelligence System).  
+> **Status:** Literature verification, Engine 1 EDA, and Engine 1 leakage-free preprocessing (`b29bdf8`, `19/19` tests passing) are **completed**. Model training (CNN, GRU, Attention, KNN, NMF, TTF), Engine 2 dataset acquisition, backend, and frontend remain **planned / not yet started**. No model accuracy results are claimed by HYPOTHEX yet.
 
-## 1. Problem statement
+---
 
-A household electricity meter measures combined electrical demand, but ordinarily does not reveal the contribution of each appliance. Installing a separate meter for every appliance increases hardware requirements. HYPOTHEX aims to estimate the power consumption of individual appliances from a single stream of aggregate household power measurements using deep learning.
+## 1. Research Motivation & Dual-Engine Problem Formulation
 
-**Non-Intrusive Load Monitoring (NILM)** is the approach of estimating appliance-level loads from aggregate measurements without dedicated appliance meters during inference. **Energy disaggregation** is the underlying task of separating the combined signal into estimated individual loads.
+Ordinary residential electricity consumers in India receive a single aggregate monthly electricity bill (or cumulative kWh meter reading) that conceals which appliances drive their bill. Because consumer hardware availability varies widely, HYPOTHEX separates the disaggregation problem into two distinct measurement regimes—both estimating **physical electricity consumption (`W` and `kWh`) completely independently of electricity tariffs (`₹`)**:
 
-At time `t`, the aggregate active power (in watts) can be represented as:
+1. **Engine 1 — High-Frequency Aggregate Disaggregation (Advanced NILM):** For homes equipped with a compatible smart meter or energy monitor streaming timestamped aggregate active power $P_{\text{total}}(t)$ at `6 s` intervals:
+   $$P_{\text{total}}(t) = \sum_{k=1}^{K} P_k(t) + P_{\text{unknown}}(t)$$
+   where $P_k(t) \ge 0$ is the instantaneous active power of supported appliance $k$, integrated over valid intervals $\Delta t$ into energy (kWh), and $P_{\text{unknown}}(t)$ explicitly retains unmonitored appliances and measurement discrepancies.
+2. **Engine 2 — Low-Frequency Household Energy Breakdown (Primary Consumer Engine):** For ordinary households **without** high-frequency monitoring hardware, providing monthly electricity bills, cumulative meter readings, periodic meter photos, and/or a household profile. Over billing period (month) $m$ for household $h$:
+   $$E^{\text{total}}_{h,m} = \sum_{a=1}^{A} E_{h,a,m} + E^{\text{unknown}}_{h,m}$$
+   where $E_{h,a,m} \ge 0$ is monthly appliance energy in kWh, respecting known appliance ownership ($\text{owned}_{h,a} = 0 \implies E_{h,a,m} = 0$) and preserving an explicit unmonitored residual $E^{\text{unknown}}_{h,m}$ without artificially forcing unsupported appliances to sum to the bill.
 
-```text
-P_total(t) = P_1(t) + P_2(t) + ... + P_n(t) + residual(t)
-```
+> **Verification Note:** All six papers below were re-verified against primary bibliographic records, DOIs, and official repositories. Previous conceptual notes were not treated as verified mathematical reproductions. Detailed mathematical derivations and Indian-context adaptations for Papers 4–6 are expanded in [HOUSEHOLD_ESTIMATOR_RESEARCH.md](HOUSEHOLD_ESTIMATOR_RESEARCH.md).
 
-The residual includes unmonitored appliances and measurement discrepancies. The aim is to estimate the known target appliance loads, not to assume every watt can be attributed reliably.
+---
 
-## 2. Paper 1 — Sequence-to-Point Learning
+## 2. Engine 1 Foundations — High-Frequency Deep NILM (Papers 1–3)
 
-**Reference:** Chaoyun Zhang, Mingjun Zhong, Zongzuo Wang, Nigel Goddard and Charles Sutton. *Sequence-to-Point Learning with Neural Networks for Non-Intrusive Load Monitoring*. AAAI, 2018. [Paper](https://arxiv.org/abs/1612.09106) · [Authors' implementation](https://github.com/MingjunZhong/NeuralNetNilm)
+### 2.1 Paper 1 — Sequence-to-Point Learning with Neural Networks
 
-### What we learned
+- **Verified Citation:** Chaoyun Zhang, Mingjun Zhong, Zongzuo Wang, Nigel Goddard, and Charles Sutton. *"Sequence-to-Point Learning with Neural Networks for Non-Intrusive Load Monitoring."* **Proceedings of the 32nd AAAI Conference on Artificial Intelligence (AAAI-18)**, 2018.
+- **Links:** [arXiv:1612.09106](https://arxiv.org/abs/1612.09106) · [Authors' Implementation (GitHub)](https://github.com/MingjunZhong/NeuralNetNilm)
+- **Verified Formulation & Architecture:**
+  - Maps a sliding window of aggregate mains power $\mathbf{Y}_{t:t+W-1}$ (standard window $W = 599$ samples at `6–8 s`, configurable by appliance) to a **single scalar target** $x_{\tau}$ at the **midpoint** $\tau = t + \lfloor W/2 \rfloor$ (`+299` for $W = 599$) of one target appliance.
+  - Uses a **1D CNN** architecture (5 convolutional layers with filter depths `30, 30, 40, 50, 50` and progressively narrowing kernels `10, 8, 6, 5, 5`, followed by a `1024`-unit dense layer and scalar output) trained per appliance with regression loss (MSE/MAE).
+- **Verified Datasets & Evaluation:** Evaluated on **REDD** (US) and **UK-DALE** (UK) across benchmark appliances (`kettle`, `microwave`, `fridge`, `dishwasher`, `washing machine`) using **MAE** and **Signal Aggregate Error (SAE)**, reporting substantial error reductions over Kelly & Knottenbelt's Sequence-to-Sequence (Seq2Seq) neural NILM baselines.
+- **Verified Limitations for HYPOTHEX:**
+  - Separate models per appliance multiply training, storage, and inference overhead.
+  - Midpoint prediction introduces `299 × 6 s = 29.9 min` of future look-ahead latency, unsuitable for low-latency streaming feedback.
+- **HYPOTHEX Role:** Exact baseline reproduction (`s2p_midpoint_599` already prepared in `configs/iawe_preprocessing.yaml`).
 
-- A supervised neural network can estimate appliance power using a window of aggregate household power readings.
-- A one-dimensional convolutional neural network (1D CNN) learns local signal features, including switching transitions, fluctuations and recurring electrical signatures. These features are learned from examples rather than hard-coded appliance rules.
-- Sequence-to-Point (S2P) is a prediction formulation, not a separate type of neural network. The paper's CNN maps a window of 599 aggregate readings to a single appliance's power at the midpoint.
-- During training, the input is an aggregate power window and the label is the measured power of the target appliance at its centre. At inference, only the aggregate window is required.
+### 2.2 Paper 2 — Contextual Sequence-to-Point Deep Learning
 
-### Simplified example
+- **Verified Citation:** Mohammed Ayub and El-Sayed M. El-Alfy. *"Contextual Sequence-to-Point Deep Learning for Household Energy Disaggregation."* **IEEE Access**, Vol. 11, 2023.
+- **Link:** [DOI: 10.1109/ACCESS.2023.3297552](https://doi.org/10.1109/access.2023.3297552)
+- **Verified Formulation & Architecture:**
+  - Introduces **Contextual Sequence-to-Point ($\text{S2P}_e$)** prediction targeting the **endpoint** ($\tau = t + W - 1$) rather than the midpoint, using strictly past and current aggregate context without discarding alignment context or requiring future look-ahead samples.
+  - Evaluates **CNN** and **GRU** architectures **separately** under both single-target and shared-parameter **multi-target (MT)** formulations across varying sampling rates, missing-data imputation strategies, and cross-house / cross-domain settings.
+- **Verified Datasets & Evaluation:** Benchmarked on **ENERTALK** (South Korea, 22 homes) and **UK-DALE** (UK) using **MAE** (power magnitude error) and **F1-score** (ON/OFF state detection), demonstrating improved robustness and cross-domain generalization over standard midpoint S2P.
+- **Verified Limitations & Distinction:** The paper evaluates CNN and GRU architectures **separately**—it does *not* propose a hybrid CNN–GRU–Attention stack.
+- **HYPOTHEX Role:** Motivates our causal `s2pe_causal_512` (`target_offset = 511`) formulation and our controlled ablation ladder (`S2Pe CNN` and `S2Pe GRU` tested independently before testing any hybrid `CNN–GRU`).
 
-| Time | Aggregate power (W) | Refrigerator (W) | Kettle (W) | Other (W) |
-| --- | ---: | ---: | ---: | ---: |
-| T1 | 100 | 0 | 0 | 100 |
-| T2 | 300 | 200 | 0 | 100 |
-| T3 | 1800 | 200 | 1500 | 100 |
-| T4 | 1800 | 200 | 1500 | 100 |
-| T5 | 300 | 200 | 0 | 100 |
+### 2.3 Paper 3 — Transfer Learning and Attention for Load Decomposition
 
-These are synthetic examples for explanation, not rows from a published dataset.
+- **Verified Citation:** Mingzhi Yang, Yue Liu, and Quanlong Liu. *"Nonintrusive Residential Electricity Load Decomposition Based on Transfer Learning."* **Sustainability**, Vol. 13, Issue 12, Article 6546, June 2021.
+- **Link:** [DOI: 10.3390/su13126546](https://doi.org/10.3390/su13126546)
+- **Verified Formulation & Architecture:**
+  - Replaces sequential RNNs with an **attention-based neural network** paired with a **Time2Vector (Time2Vec)** temporal embedding layer capturing periodic and non-periodic patterns in parallel, significantly accelerating pretraining on large datasets.
+  - Evaluates **Cross-Domain Transfer Learning (CTL)**: pretraining on a large source dataset and applying zero-shot transfer or fine-tuning to a target dataset.
+- **Verified Datasets & Key Findings:** Benchmarked on **REFIT** (UK), **UK-DALE** (UK), and **REDD** (US) across `kettle`, `fridge`, `washing machine`, `dishwasher`, and `microwave` using **MAE** and **SAE**. Crucially, transferring from **REFIT -> UK-DALE** (same country / electrical standards) with fine-tuning substantially reduced errors, whereas direct transfer from **REFIT -> REDD** (UK -> US domain shift) yielded high errors—demonstrating that cross-country transfer is **not universally beneficial** and must be guarded against negative transfer.
+- **HYPOTHEX Role:** Motivates testing an attention pooling layer atop our CNN–GRU encoder and running rigorous scratch vs. zero-shot vs. fine-tuned transfer ablations (explicitly testing negative transfer between UK/international source datasets and Indian `iAWE` appliances).
 
-For a five-sample input `[100, 300, 1800, 1800, 300]`, a refrigerator model would learn to predict `200 W` at T3. During deployment, individual appliance readings are not supplied to the model. The original formulation uses one target appliance per trained model.
+### 2.4 Engine 1 Proposed Experimental Hypothesis
 
-### Limitations relevant to HYPOTHEX
+> **Proposed Experiment (Not Reproduced From Any Single Paper):**  
+> `Aggregate household power (6 s)` → `1D CNN (local signatures)` → `GRU (temporal state transitions)` → `Attention (salient temporal weighting)` → `Multi-target S2Pe endpoint regression (Watts -> kWh + unknown residual)`.  
+> **Hypothesis:** Evaluate whether this hybrid encoder with causal endpoint regression and transfer learning outperforms simpler baselines (`Paper 1 Midpoint CNN`, `S2Pe CNN`, `S2Pe GRU`, `S2Pe CNN–GRU`) on Indian household data (`iAWE`) under matched `6 s` preprocessing while maintaining practical streaming latency.
 
-- Separate target-appliance models can increase training, storage and inference costs as the number of appliances grows.
-- A centred window requires measurements after the prediction timestamp, creating a look-ahead delay in streaming applications. With 599 samples, the midpoint requires 299 subsequent samples.
-- A model can confuse appliances with similar electrical signatures or operating patterns.
+---
 
-**Project decision:** Reproduce the original S2P CNN as a baseline. Its results will provide a reference against which the later architectures can be compared.
+## 3. Engine 2 Foundations — Low-Frequency Household Consumption Estimation (Papers 4–6)
 
-## 3. Paper 2 — Contextual Sequence-to-Point Deep Learning
+Papers 4, 5, and 6 form a cohesive research lineage from **Nipun Batra** and collaborators addressing **hardware-free, monthly-bill-level residential energy breakdown**—directly matching HYPOTHEX's primary consumer use case in Maharashtra.
 
-**Reference:** *Contextual Sequence-to-Point Deep Learning for Household Energy Disaggregation*. IEEE Access, 2023. [Paper](https://doi.org/10.1109/ACCESS.2023.3297552)
+### 3.1 Paper 4 — Neighbourhood NILM (KNN)
 
-### What we learned
+- **Verified Citation:** Nipun Batra, Amarjeet Singh, and Kamin Whitehouse. *"Neighbourhood NILM: A Big-data Approach to Household Energy Disaggregation."* **arXiv:1511.02900**, November 2015.
+- **Link:** [arXiv:1511.02900](https://arxiv.org/abs/1511.02900)
+- **Verified Methodology:** Uses low-frequency aggregate consumption (monthly electricity bills), derived seasonal energy features, temperature/climate signals, and household characteristics (`area`, `occupants`, `rooms`) to match an uninstrumented target home to its **$K$ nearest reference homes** that have measured appliance submetering, using appliance-specific feature subsets. Target appliance kWh is estimated by averaging the $K$ neighbours' measured consumption.
+- **Verified Dataset & Reported Findings:** Evaluated on **25 homes** from the **Pecan Street Dataport** dataset. Achieved **`83%`** accuracy on refrigerators and **`79%`** on HVAC/cooling (outperforming Factorial Hidden Markov Models at `74%` and `73%`), and up to **`64%`** on washing machines, dryers, dishwashers, and lighting—showing that coarse monthly data plus cross-household similarity can rival high-frequency single-home models.
 
-The paper investigates convolutional and GRU-based models, shared-parameter multi-target learning, alignment of electricity data and endpoint regression. It evaluates alternatives to the original single-target midpoint formulation.
+### 3.2 Paper 5 — Matrix Factorisation for Scalable Energy Breakdown (NMF)
 
-**Multi-target learning:** A shared model can predict multiple appliance loads using a common representation. This can reduce duplicated computation, although its accuracy and efficiency must be measured.
+- **Verified Citation:** Nipun Batra, Hongning Wang, Amarjeet Singh, and Kamin Whitehouse. *"Matrix Factorisation for Scalable Energy Breakdown."* **Proceedings of the 31st AAAI Conference on Artificial Intelligence (AAAI-17)**, 2017.
+- **Link:** [DOI: 10.1609/aaai.v31i1.11179](https://doi.org/10.1609/AAAI.V31I1.11179)
+- **Verified Methodology:** Formulates per-appliance disaggregation over $m$ homes and $n$ months as masked matrix completion on $\mathbf{X}_i \in \mathbb{R}_+^{m \times 2n}$ (concatenating $n$ months of household aggregate energy and $n$ months of appliance $i$ energy, where appliance entries for target homes are unobserved). Enforces physical non-negativity via **Non-Negative Matrix Factorisation (NMF)** solved with **Alternating Least Squares (ALS)**:
+  $$\mathbf{X}_i \approx \mathbf{A}_i \mathbf{B}_i, \qquad \mathbf{A}_i \ge 0,\; \mathbf{B}_i \ge 0$$
+  and incorporates static household features $\mathbf{D} \in \mathbb{R}^{m \times d}$ (`area`, `occupants`, `rooms`) to guide latent reconstruction and mitigate cold-start errors:
+  $$\mathbf{X}_i \approx \mathbf{A}_i \mathbf{B}_i + \mathbf{D}\boldsymbol{\theta}^T$$
+- **Verified Dataset & Evaluation:** Evaluated on **516 homes** from **Pecan Street Dataport** across major appliances (`HVAC`, `fridge`, `washing machine`, `microwave`, `dishwasher`, `furnace/oven`) using RMSE, MAE, and percentage energy error (PIE/PEC), outperforming Neighbourhood KNN and traditional NILM baselines.
 
-**GRU (Gated Recurrent Unit):** A recurrent neural network component that uses gates to retain or update information over successive time steps. This can help model the order and duration of appliance operating states, such as a washing machine's changing cycles.
+### 3.3 Paper 6 — Transferable Tensor Factorisation Across Regions (TTF)
 
-**Sequence-to-Point endpoint prediction (S2Pe):** Instead of predicting the centre of the input window, predict the final timestamp using current and previous measurements.
+- **Verified Citation:** Nipun Batra, Yiling Jia, Hongning Wang, and Kamin Whitehouse. *"Transferring Decomposed Tensors for Scalable Energy Breakdown Across Regions."* **Proceedings of the 32nd AAAI Conference on Artificial Intelligence (AAAI-18)**, 2018.
+- **Links:** [DOI: 10.1609/aaai.v32i1.11343](https://doi.org/10.1609/AAAI.V32I1.11343) · [Reference Implementation (`nipunbatra/transferable-energy-breakdown`)](https://github.com/nipunbatra/transferable-energy-breakdown)
+- **Verified Methodology:** Models household energy across all appliances and months simultaneously as a 3-way non-negative tensor $\mathcal{T} \in \mathbb{R}_+^{M \times N \times T}$ (`Home × Appliance × Month`) decomposed via non-negative **PARAFAC / CP tensor factorisation** into:
+  - **Home factors $\mathbf{H}$** (capturing household-level heterogeneity),
+  - **Appliance factors $\mathbf{A}$** (capturing shared, transferable appliance consumption structure), and
+  - **Seasonal / weather factors $\mathbf{S}$** (capturing regional climate seasonality),
+  optimized via **projected gradient descent with Adagrad** to maintain non-negativity across non-convex masked entries. Compatible **appliance factors $\mathbf{A}$** learned in a data-rich source region are transferred to a data-scarce target region and adapted using a small set of target-region reference homes.
+- **Verified Dataset & Evaluation:** Benchmarked across distinct US climate zones (**Austin, Texas** and **San Diego, California**, from Pecan Street Dataport) using MAE and RMSE, outperforming single-region Matrix Factorisation (MF) and Standard Tensor Factorisation (STF) when target-region instrumented homes are scarce.
 
-| Formulation | Input | Target | Future readings relative to target |
-| --- | --- | --- | --- |
-| Midpoint S2P | T1–T5 | T3 | T4 and T5 required |
-| Endpoint S2Pe | T1–T5 | T5 | Not required |
+> **Methodological Commitment for Engine 2:** **KNN (Paper 4), NMF (Paper 5), and TTF (Paper 6) will be implemented and benchmarked strictly as independent candidate algorithms** against simple average and physics-based baselines. HYPOTHEX will *not* assume that combining or ensembling them improves performance unless empirically proven on held-out households.
 
-Endpoint prediction removes the look-ahead requirement; it does not remove meter sampling, buffering or processing latency.
+---
 
-### Project decision
+## 4. Six-Paper Consolidated Comparison Matrix
 
-Use shared multi-target endpoint prediction for the proposed streaming model. First implement CNN and GRU variants separately as comparison models. Then test a hybrid CNN–GRU architecture: convolution layers extract local features, and the GRU processes their temporal sequence.
+| # | Paper (Short Name) | Verified Authors & Venue | Engine | Input Frequency | Core Method | Datasets in Paper | Key HYPOTHEX Takeaway & Caveat |
+| ---: | --- | --- | --- | --- | --- | --- | --- |
+| **1** | **Seq2Point CNN** ([arXiv:1612.09106](https://arxiv.org/abs/1612.09106)) | Zhang, Zhong, Wang, Goddard, Sutton (*AAAI* 2018) | Engine 1 | High (`6–8 s`) | Per-appliance 1D CNN, midpoint (`W=599`) | REDD, UK-DALE | Reference NILM baseline; `29.9 min` look-ahead delay & per-appliance scaling cost |
+| **2** | **Contextual S2Pe** ([10.1109/ACCESS.2023.3297552](https://doi.org/10.1109/access.2023.3297552)) | Ayub, El-Alfy (*IEEE Access* 2023) | Engine 1 | High (multi-rate) | Separate CNN & GRU, shared multi-target endpoint (`S2Pe`) | ENERTALK, UK-DALE | Removes future look-ahead; CNN & GRU evaluated separately (hybrid is our experiment) |
+| **3** | **Attention & Transfer NILM** ([10.3390/su13126546](https://doi.org/10.3390/su13126546)) | Yang, Liu, Liu (*Sustainability* 2021) | Engine 1 | High (`6–8 s`) | Time2Vector + Attention, cross-dataset CTL | REFIT, UK-DALE, REDD | Same-country transfer helps; cross-country (`UK -> US`) can hurt -> test negative transfer |
+| **4** | **Neighbourhood NILM** ([arXiv:1511.02900](https://arxiv.org/abs/1511.02900)) | Batra, Singh, Whitehouse (*arXiv* 2015) | Engine 2 | Low (monthly bills) | Appliance-specific KNN over energy + home metadata | Dataport (`25` homes) | Simple interpretable baseline; requires reference homes in same climate/regime |
+| **5** | **Matrix Factorisation** ([10.1609/aaai.v31i1.11179](https://doi.org/10.1609/AAAI.V31I1.11179)) | Batra, Wang, Singh, Whitehouse (*AAAI* 2017) | Engine 2 | Low (monthly bills) | Non-negative ALS NMF + static feature side-info $\mathbf{D}\boldsymbol{\theta}^T$ | Dataport (`516` homes) | Non-negative latent reconstruction + static features help cold-start; single-region focus |
+| **6** | **Transferable Tensor Factorisation** ([10.1609/aaai.v32i1.11343](https://doi.org/10.1609/AAAI.V32I1.11343)) | Batra, Jia, Wang, Whitehouse (*AAAI* 2018) | Engine 2 | Low (monthly bills) | Non-negative PARAFAC ($\mathbf{H}, \mathbf{A}, \mathbf{S}$), projected Adagrad, cross-region transfer of $\mathbf{A}$ | Dataport (Austin, San Diego) | Strongest candidate for Maharashtra adaptation with scarce local submeters; requires negative-transfer guard |
 
-The hybrid is a HYPOTHEX experiment inspired by the paper, not a claim that the paper proposed this exact combination or that the combination guarantees improved performance.
+---
 
-## 4. Paper 3 — Transfer Learning and Attention
+## 5. Companion Research & Architecture Documents
 
-**Reference:** *Nonintrusive Residential Electricity Load Decomposition Based on Transfer Learning*. Sustainability, 13(12), 6546, 2021. [Paper](https://doi.org/10.3390/su13126546)
-
-### What we learned
-
-The paper investigates transferability across REFIT, UK-DALE and REDD and evaluates an attention-based approach using Time2Vector embeddings rather than recurrent layers. Its comparison shows that transferring knowledge can be useful, but fine-tuning can also overfit; gains are not universal.
-
-**Transfer learning** is the broader strategy of reusing knowledge from a trained model in a related domain. **Fine-tuning** is a transfer-learning technique that updates some or all pretrained weights using new data.
-
-Example: learn compatible refrigerator signatures from international data, then adapt the model using labelled Indian refrigerator measurements. The adapted model must be evaluated on data withheld from fine-tuning.
-
-**Attention** learns how much weight to assign to different temporal features or representations. A transition from 101 W to 201 W could be informative, but attention is not a fixed spike detector. The model may also find duration, recurring cycles or switch-off events useful. Attention weights alone do not prove the cause of a prediction.
-
-### Project decision
-
-Evaluate attention on top of the proposed CNN–GRU encoder and compare training from scratch with direct transfer and fine-tuning. The proposed combination is not a reproduction of Paper 3. The cited paper does not establish generalisation to Indian homes; that is a project research objective.
-
-## 5. Synthesis of the three papers
-
-| Paper | Core contribution studied | HYPOTHEX takeaway |
-| --- | --- | --- |
-| 1 | Appliance-specific S2P CNN | Sensor-free-at-inference NILM baseline |
-| 2 | Shared learning, CNN/GRU alternatives and endpoint regression | Multi-appliance prediction without look-ahead |
-| 3 | Attention and cross-dataset transfer | Learn relevant temporal features and investigate adaptation |
-
-### Proposed research hypothesis
-
-Can a shared CNN–GRU–Attention model with endpoint regression and transfer learning improve appliance-level disaggregation on Indian household electricity data compared with simpler NILM baselines, while maintaining practical inference latency?
-
-This is a hypothesis to test, not an established result or a claim of world-first novelty.
-
-### Candidate architecture
-
-```mermaid
-flowchart TD
-    A[Timestamped aggregate household power] --> B[Preprocessing and causal sliding window]
-    B --> C[1D CNN: local electrical features]
-    C --> D[GRU: temporal relationships]
-    D --> E[Attention: weighted temporal representation]
-    E --> F[Multi-target endpoint regression]
-    F --> G[Estimated appliance power and unknown residual]
-    G --> H[Energy analytics and anomaly detection]
-    H --> I[Dashboard and RAG-assisted explanations]
-```
-
-The CNN retains a temporal feature dimension for the GRU. Attention operates only on the available input window; future samples are not used at deployment. The final regression head estimates non-negative power values for supported appliance categories. Energy consistency and unknown-load handling are proposed safeguards to evaluate.
-
-Transfer learning is a training strategy applied to this architecture, not an extra inference layer.
-
-## 6. Dataset strategy
-
-Prioritise Indian household relevance, with compatible international datasets for baselines and pretraining.
-
-| Dataset | Intended role | Source |
-| --- | --- | --- |
-| iAWE | Indian adaptation and evaluation | [Official dataset](https://iawe.github.io/) |
-| UK-DALE | Baseline reproduction and compatible source training | [Dataset paper](https://www.nature.com/articles/sdata20157) |
-| REFIT | Additional source training and household-level evaluation | [Dataset paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC5315495/) |
-| IEDL | Candidate supplementary Indian data; access and labels to verify | [Dataset paper](https://www.sciencedirect.com/science/article/pii/S2352484722009830) |
-
-Desired appliance coverage: air conditioners, refrigerators, ceiling fans, lights, washing machines, water geysers, electric ovens/microwaves, televisions, kettles, irons, water pumps and induction cooktops. This is a target list, not verified coverage. Oven and microwave are distinct appliance categories and should not be silently treated as equivalent.
-
-The iAWE dataset covers one Indian home over 73 days; it cannot alone demonstrate generalisation across Indian households. Some desired appliances may lack individually labelled channels. Additional suitable data or properly authorised measurements may be needed.
-
-Before training:
-
-1. Audit access, licences, measurement units, appliance channels, household identifiers and sampling frequency.
-2. Align aggregate and appliance readings within each household; do not join unrelated homes by timestamp.
-3. Handle gaps and missing target labels without treating missing readings as zero.
-4. Split data chronologically and by household where possible before generating windows. Fit preprocessing only on training data; prevent overlapping windows from leaking across splits.
-5. Select common appliance categories and compatible sampling intervals for transfer experiments.
-
-## 7. Evaluation plan
-
-| Experiment | Purpose |
-| --- | --- |
-| Per-appliance midpoint CNN | Reproduce Paper 1 baseline |
-| Shared endpoint CNN | Isolate effects of shared learning and endpoint formulation using matched controls |
-| Endpoint GRU | Compare recurrent and convolutional approaches |
-| Endpoint CNN–GRU | Test the hybrid encoder |
-| Endpoint CNN–GRU–Attention | Ablation of attention contribution |
-| Source-only vs scratch vs fine-tuned | Evaluate the benefit of transfer on held-out target data |
-
-Where feasible, use matched sampling, target appliances, splits and comparable tuning budgets. Separate the impact of endpoint versus midpoint prediction from the impact of multi-target learning. Report per-appliance and aggregate metrics, not only an average.
-
-Planned metrics: mean absolute error (W), RMSE (W), appliance ON/OFF precision, recall and F1 using defined thresholds, total energy estimation error (kWh), inference latency and model size. Use the correct sampling interval to convert predicted power into energy. For constant intervals, `energy_kWh = sum(power_W * interval_seconds) / 3,600,000`.
-
-No model training, measured accuracy or comparative performance is reported yet.
-
-## 8. Additional product intelligence (planned)
-
-- **Anomaly detection:** Flag unusual appliance usage relative to appropriate historical baselines. A flag is not proof of a hardware fault.
-- **Forecasting:** Estimate future energy consumption and costs with uncertainty; distinct from NILM.
-- **LLM (Large Language Model):** Explain measured and estimated results in understandable language.
-- **RAG (Retrieval-Augmented Generation):** Retrieve relevant verified manuals, energy-efficiency guidance and research to support explanations and recommendations. Numerical consumption values must come from the model or deterministic calculations, not be invented by the LLM.
-- **Real-world monitoring:** Use timestamped aggregate readings from a compatible meter. Replay historical data for the initial software prototype; a monthly electricity bill alone is insufficient for reliable disaggregation. Any physical installation must be handled safely by qualified personnel.
-
-These features are proposed product extensions, not contributions attributed to the three reviewed papers.
-
-## 9. Research progress and next steps
-
-- [x] Understand NILM and energy disaggregation.
-- [x] Conceptually analyse Paper 1: CNN and midpoint prediction.
-- [x] Conceptually analyse Paper 2: GRU, shared learning and endpoint prediction.
-- [x] Conceptually analyse Paper 3: attention and transfer learning.
-- [x] Define the proposed architecture and research hypothesis.
-- [ ] Audit exact paper architectures, hyperparameters, loss functions and reported experiments.
-- [ ] Verify dataset licences and target appliance coverage.
-- [ ] Download datasets and perform exploratory data analysis (EDA).
-- [ ] Reproduce baselines and train the proposed models.
-- [ ] Evaluate transfer learning and conduct ablation experiments.
-- [ ] Build the energy analytics and RAG application.
-- [ ] Validate and document limitations and reproducibility.
-
-**Next milestone: dataset selection and EDA, followed by baseline reproduction.**
+- **[PRODUCT_ARCHITECTURE.md](PRODUCT_ARCHITECTURE.md):** End-to-end dual-engine system design, consumer input modalities, decoupled Maharashtra tariff engine (MERC / MSEDCL / Mumbai providers), and guardrails.
+- **[HOUSEHOLD_ESTIMATOR_RESEARCH.md](HOUSEHOLD_ESTIMATOR_RESEARCH.md):** Full mathematical and methodological deep-dive into Papers 4, 5, and 6.
+- **[DATASET_FEASIBILITY_REPORT.md](DATASET_FEASIBILITY_REPORT.md):** Maharashtra-first verified dataset audit (2024–2026 priority), 15-dataset comparison matrix, and empirical `iAWE` daily/monthly reuse audit.
+- **[HOUSEHOLD_ESTIMATOR_PLAN.md](HOUSEHOLD_ESTIMATOR_PLAN.md):** Engine 2 cold-start strategy, physics-based fallback, tariff separation, and fair cross-household / cross-region evaluation plan.
+- **[DATASET_ANALYSIS.md](DATASET_ANALYSIS.md)** & **[PREPROCESSING_REPORT.md](PREPROCESSING_REPORT.md):** Completed Phase 1B EDA and Phase 2 Engine 1 preprocessing verification reports (`b29bdf8`).
+- **[DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md):** Revised phased execution plan across Engine 1, Engine 2, Tariff Engine, and Consumer Product layers.

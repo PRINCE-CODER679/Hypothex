@@ -1,17 +1,37 @@
 # HYPOTHEX
 
-**Research-driven electricity consumption intelligence and Non-Intrusive Load Monitoring (NILM) for Indian households.**
+**Consumer-oriented Electricity Consumption Intelligence System for Indian households (initial focus: Maharashtra, India).**
 
-HYPOTHEX investigates whether a shared **1D CNN – GRU – Attention** architecture with **multi-target Sequence-to-Point endpoint regression (S2Pe)** and **cross-dataset transfer learning** can improve appliance-level load disaggregation on Indian household electricity data while keeping streaming inference practical.
+HYPOTHEX helps ordinary households understand where their electricity units (`kWh`) and monthly bill rupees (`₹`) are going through a **dual-engine intelligence architecture** paired with a **strictly decoupled Maharashtra Tariff Engine (MERC / MSEDCL / Mumbai utilities)**:
+
+1. **Engine 1 — Advanced NILM Engine (Hardware-Enabled Path):** High-frequency (`6 s`) aggregate active-power disaggregation investigating a proposed `1D CNN → GRU → Attention → Multi-Target S2Pe` architecture (grounded in Papers 1–3) for households with compatible monitoring hardware.
+2. **Engine 2 — Low-Frequency Household Consumption Estimator (Primary Consumer Path):** Hardware-free monthly/daily appliance energy estimation from electricity bills, cumulative meter readings, meter photos, and household profiles, evaluating independent candidate algorithms (**Physics Fallback**, **Neighbourhood KNN**, **Feature-Guided NMF**, and **Transferable Tensor Factorisation [TTF]**, grounded in Papers 4–6).
 
 > **Current Project Status:**
-> - [x] **Phase 1A:** Conceptual literature review & architecture hypothesis ([RESEARCH_ANALYSIS.md](RESEARCH_ANALYSIS.md))
-> - [x] **Phase 1B:** Multi-dataset audit (`iAWE`, `UK-DALE`, `REFIT`, `IEDL`), official `iAWE` acquisition, chunked EDA pipeline, executed notebook, and empirical visualisations ([DATASET_ANALYSIS.md](DATASET_ANALYSIS.md))
-> - [x] **Phase 2:** Leakage-free preprocessing pipeline, causal 6 s alignment, QC masking, chronological splits, lazy windowing, and unit verification ([PREPROCESSING_REPORT.md](PREPROCESSING_REPORT.md))
-> - [ ] **Phase 3:** Baseline reproduction (Paper 1 S2P CNN), ablations (`CNN`, `GRU`, `CNN-GRU`, `CNN-GRU-Attention`), and transfer learning evaluation — *awaiting review of Phase 2 preprocessing*
-> - [ ] **Phase 4:** Energy analytics, anomaly detection, and RAG-assisted dashboard application
+> - [x] **Phase 1A:** Initial NILM literature review (Papers 1–3)
+> - [x] **Phase 1B:** Multi-dataset audit (`iAWE`, `UK-DALE`, `REFIT`, `IEDL`), official `iAWE` acquisition, chunked EDA pipeline, executed notebook, and 9 real-data figures ([DATASET_ANALYSIS.md](DATASET_ANALYSIS.md))
+> - [x] **Phase 2A (Engine 1):** Leakage-free `6 s` preprocessing pipeline (`src/preprocessing/`), causal alignment, QC & skew quarantine, chronological splits with `3,606 s` purge buffers, training-only scalers, and lazy sliding windows ([PREPROCESSING_REPORT.md](PREPROCESSING_REPORT.md), commit `b29bdf8`, `19/19` tests passing)
+> - [x] **Phase 2B (Research Expansion & Dual-Engine Design):** Six-paper primary-source verification, Maharashtra-first dataset feasibility investigation (`2024–2026` audit), read-only `iAWE` monthly reuse audit, MERC/MSEDCL tariff architecture, cold-start & evaluation planning
+> - [ ] **Phase 3A:** Engine 1 NILM baseline reproduction (`Paper 1 S2P CNN`) & `S2Pe` ablations
+> - [ ] **Phase 3B–3C:** Engine 2 dataset pipeline (`Prayas eMARC`, `IDEAL`, `REFIT`, `PRECON`) & independent KNN / NMF / STF / TTF benchmarking
+> - [ ] **Phase 4–5:** Decoupled Maharashtra Tariff Engine, bill/meter-photo ingestion, RAG explainability, and consumer dashboard
 
-No model training or accuracy claims have been made yet.
+**No ML models (CNN, GRU, Attention, KNN, NMF, or TTF) have been trained yet, and no model accuracy results are claimed.**
+
+---
+
+## Core Documentation Index
+
+| Document | Purpose |
+| --- | --- |
+| [RESEARCH_ANALYSIS.md](RESEARCH_ANALYSIS.md) | Consolidated primary-source verification of **all 6 research papers** (Papers 1–3 for Engine 1; Papers 4–6 for Engine 2) |
+| [PRODUCT_ARCHITECTURE.md](PRODUCT_ARCHITECTURE.md) | End-to-end dual-engine architecture, consumer input channels, and decoupled Maharashtra Tariff Engine (MERC/MSEDCL/BEST/AEML/TPC-D) |
+| [HOUSEHOLD_ESTIMATOR_RESEARCH.md](HOUSEHOLD_ESTIMATOR_RESEARCH.md) | Mathematical & methodological deep-dive into Papers 4 (KNN), 5 (NMF), and 6 (TTF) |
+| [DATASET_FEASIBILITY_REPORT.md](DATASET_FEASIBILITY_REPORT.md) | Maharashtra-first dataset audit (`2024–2026` findings), 15-dataset comparison matrix, and empirical read-only `iAWE` daily/monthly reuse audit |
+| [HOUSEHOLD_ESTIMATOR_PLAN.md](HOUSEHOLD_ESTIMATOR_PLAN.md) | Engine 2 cold-start feasibility (`0/1/3/6/12` bills & daily), Physics Fallback estimator, tariff separation contract, and fair evaluation plan |
+| [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) | Revised multi-phase implementation plan, exit gates, and risk register |
+| [DATASET_ANALYSIS.md](DATASET_ANALYSIS.md) | Completed Phase 1B `iAWE` EDA & multi-dataset NILM coverage audit |
+| [PREPROCESSING_REPORT.md](PREPROCESSING_REPORT.md) | Completed Phase 2A Engine 1 preprocessing audit (`b29bdf8`) |
 
 ---
 
@@ -19,36 +39,41 @@ No model training or accuracy claims have been made yet.
 
 ```text
 Hypothex/
-├── RESEARCH_ANALYSIS.md         # Literature review (3 core papers), hypothesis & candidate architecture
-├── DATASET_ANALYSIS.md          # Multi-dataset audit, empirical iAWE EDA findings & preprocessing plan
-├── PREPROCESSING_REPORT.md      # Phase 2 cleaning, alignment, QC, split, windowing & scaler audit
-├── README.md                    # Project overview and reproducibility guide
+├── README.md                        # Project overview, dual-engine status & documentation index
+├── RESEARCH_ANALYSIS.md             # Consolidated analysis of all 6 foundational research papers
+├── PRODUCT_ARCHITECTURE.md          # Complete dual-engine & Maharashtra tariff system architecture
+├── HOUSEHOLD_ESTIMATOR_RESEARCH.md  # Detailed mathematical analysis of Papers 4, 5 & 6 (KNN, NMF, TTF)
+├── DATASET_FEASIBILITY_REPORT.md    # Maharashtra-first dataset audit, comparison matrix & iAWE reuse study
+├── HOUSEHOLD_ESTIMATOR_PLAN.md      # Engine 2 cold-start, physics fallback & evaluation specification
+├── DEVELOPMENT_ROADMAP.md           # Revised multi-phase implementation roadmap & risk register
+├── DATASET_ANALYSIS.md              # Completed Engine 1 iAWE EDA findings
+├── PREPROCESSING_REPORT.md          # Completed Engine 1 Phase 2 preprocessing verification report
 ├── configs/
-│   └── iawe_preprocessing.yaml  # Reproducible Phase 2 preprocessing & windowing specification
-├── requirements.txt             # Data analysis, preprocessing, notebook, and testing dependencies
-├── .gitignore                   # Excludes .venv, raw/processed datasets, checkpoints, secrets & caches
+│   └── iawe_preprocessing.yaml      # Reproducible Engine 1 preprocessing & windowing specification
+├── requirements.txt                 # Data analysis, preprocessing, notebook, and testing dependencies
+├── .gitignore                       # Excludes .venv, raw/processed datasets, checkpoints, secrets & caches
 ├── data/
-│   ├── raw/                     # Downloaded archives & extracted CSVs (gitignored)
-│   └── processed/               # Intermediate EDA caches & processed 6s splits (gitignored)
+│   ├── raw/                         # Downloaded archives & extracted CSVs (gitignored)
+│   └── processed/                   # Intermediate EDA caches & processed 6s splits (gitignored)
 ├── notebooks/
-│   └── 01_eda_iawe.ipynb        # Executed EDA notebook backed by chunked/cached audit artifacts
+│   └── 01_eda_iawe.ipynb            # Executed Engine 1 EDA notebook backed by cached audit artifacts
 ├── scripts/
-│   ├── download_datasets.py     # Reproducible iAWE downloader (Zenodo + IITGN SharePoint) & dataset audit
-│   ├── run_eda_iawe.py          # Single-pass chunked CSV audit & checkpointed caching pipeline
-│   └── run_preprocessing.py     # Phase 2 CLI runner generating processed splits, scalers & audit reports
+│   ├── download_datasets.py         # Reproducible iAWE downloader & dataset metadata audit
+│   ├── run_eda_iawe.py              # Single-pass chunked CSV audit & checkpointed caching pipeline
+│   └── run_preprocessing.py         # Engine 1 CLI runner generating processed splits, scalers & reports
 ├── src/
-│   ├── preprocessing/           # Phase 2: cleaning, causal alignment, QC, splits, scalers & lazy windowing
-│   ├── models/                  # Phase 3: S2P baselines & CNN-GRU-Attention architectures
-│   ├── training/                # Phase 3: training & transfer-learning loops
-│   └── evaluation/              # Phase 3: MAE, RMSE, ON/OFF F1, energy error & latency metrics
-├── experiments/                 # Experiment configs and run tracking (large artifacts gitignored)
+│   ├── preprocessing/               # Completed Engine 1 cleaning, causal alignment, QC, splits & lazy windows
+│   ├── models/                      # Planned Phase 3A: S2P baselines & CNN-GRU-Attention models
+│   ├── training/                    # Planned Phase 3A: training & transfer-learning loops
+│   └── evaluation/                  # Planned Phase 3A: MAE, RMSE, ON/OFF F1, energy error & latency metrics
+├── experiments/                     # Experiment configs and run tracking (large artifacts gitignored)
 ├── reports/
-│   ├── iawe_channel_audit.csv   # Per-channel empirical audit table (all 12 iAWE channels)
-│   ├── iawe_eda_summary.json    # Machine-readable alignment, energy balance & diagnostic summary
-│   ├── preprocessing_summary.json   # Phase 2 cleaning, QC, split, windowing, scaler & runtime summary
+│   ├── iawe_channel_audit.csv       # Per-channel empirical audit table (all 12 iAWE channels)
+│   ├── iawe_eda_summary.json        # Machine-readable alignment, energy balance & diagnostic summary
+│   ├── preprocessing_summary.json   # Engine 1 cleaning, QC, split, windowing, scaler & runtime summary
 │   ├── preprocessing_daily_skew.csv # Per-day Ch 4, Ch 5 & Ch 12 clock-skew and violation diagnostics
-│   └── figures/                 # Real-data EDA figures (01–09) generated from official iAWE CSVs
-├── checkpoints/                 # Trained model weights (gitignored)
+│   └── figures/                     # Real-data EDA figures (01–09) generated from official iAWE CSVs
+├── checkpoints/                     # Trained model weights (gitignored)
 └── tests/
     ├── test_download_datasets.py
     ├── test_eda_iawe.py
@@ -57,72 +82,39 @@ Hypothex/
 
 ---
 
-## Quickstart & Reproducibility (Phase 1B — Dataset Acquisition & EDA)
+## Reproducing Completed Engine 1 Pipelines & Tests
 
 ### 1. Create an isolated Python 3.12 virtual environment
-
 ```powershell
-# Using uv (recommended) or standard python -m venv
 uv venv .venv --python 3.12 --seed
 .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 2. Download and verify the official iAWE electricity dataset
-
+### 2. Download iAWE, run EDA, and run Engine 1 preprocessing
 ```powershell
 python scripts/download_datasets.py --dataset iawe
-```
-
-This streams `electricity.tar.gz` (`438,575,772` bytes), verifies file integrity, records SHA-256 provenance in `data/raw/iawe/manifest.json`, and safely extracts `1.csv`–`12.csv` plus `labels.dat` into `data/raw/iawe/electricity/`. Use `--info-only --dataset all` to view verified licensing and access metadata for `iAWE`, `UK-DALE`, `REFIT`, and `IEDL`.
-
-### 3. Run the chunked, checkpointed EDA audit pipeline
-
-```powershell
 python scripts/run_eda_iawe.py
-```
-
-Streams all 12 CSVs (`~1.48 GB`, `19.65M` rows) once in `500,000`-row chunks, stores resumable checkpoints in `data/processed/eda_cache/`, and exports `reports/iawe_channel_audit.csv` and `reports/iawe_eda_summary.json`.
-
-### 4. Execute or inspect the EDA notebook
-
-```powershell
-python -m jupyter nbconvert --to notebook --execute --inplace notebooks/01_eda_iawe.ipynb
-```
-
-Or open `notebooks/01_eda_iawe.ipynb` interactively in JupyterLab (`jupyter lab`). All 9 figures are saved to `reports/figures/`.
-
-### 5. Run the Phase 2 leakage-free preprocessing pipeline
-
-```powershell
 python scripts/run_preprocessing.py --config configs/iawe_preprocessing.yaml
 ```
 
-Cleans all monitored channels in `500,000`-row chunks (checkpointed under `data/processed/iawe_6s/checkpoints/`), aligns `Ch 1 + Ch 2` onto a strictly causal `6 s` grid (`(T - 6, T] -> T`), applies per-split QC & clock-skew quarantine, fits training-only scalers, writes `data/processed/iawe_6s/{train,val,test}.npz` + `scalers.json` + `metadata.json` (`13.84 MB` total, gitignored), and exports `reports/preprocessing_summary.json` and `reports/preprocessing_daily_skew.csv`.
-
-### 6. Run automated tests
-
+### 3. Run automated verification suite (`19/19` tests)
 ```powershell
 pytest tests/ -v
 ```
 
 ---
 
-## Key Empirical Findings (Summary)
-
-Full tables, visualisations, and preprocessing specifications are documented in [DATASET_ANALYSIS.md](DATASET_ANALYSIS.md):
-
-- **All 12 iAWE channels verified:** `Ch 1–2` EM6400 Mains (`4,391,059` rows each; `4,391,011` aligned valid rows after `"\\N"` NULL filtering), `Ch 3–11` jPlugs (`fridge`, 2 `air conditioners`, `washing machine`, `laptop`, `iron`, `kitchen outlets`, `TV`, `water filter`), and `Ch 12` `water motor` (`6 s` Current Cost sensor omitted from NILMTK metadata).
-- **EM6400 polling jitter:** `23.0%` of Mains intervals span `2–5 s` (`mean = 1.356 s`), meaning actual online coverage is `93.61%` and `dt`-integrated Mains energy is **`1,356.60 kWh`** (vs. `1,005.97 kWh` if naively summed at `1 s`).
-- **Core-window energy balance (`Jun 13 – Aug 5`):** Submeters explain **`46.73%`** (`414.60 / 887.23 kWh`), leaving **`53.27%`** unmonitored residual (`fans`, `lights`, `geysers`, `kitchen loads`, `inverter losses`). The two ACs represent **`75.6%`** of core submetered energy.
-- **Critical data-quality findings:** Variable jPlug clock skew on `Ch 5` (up to `~10.3 min` drift on `Jul 24`, `9,885` rows `> Mains + 5 W`), dual gap semantics in wall-switched jPlugs (`Ch 4`: `87%` wall-switched OFF vs. `10%` wireless dropouts while AC ON), and `Ch 12` duplicates (`997`) + `32,767 W` spikes.
-- **Phase 2 design choices:** **`6 s` unified sampling grid** (`8 s` secondary variant for REFIT transfer), **`512` sample (`51.2 min`)** causal S2Pe window (`599` samples for Paper 1 midpoint baseline), and **Tier 1 targets** (`fridge`, `AC 1`, `AC 2`, `laptop`, `TV`).
-
----
-
 ## Dataset Attribution & Licenses
 
-- **iAWE (CC BY 4.0):** N. Batra, M. Gulati, A. Singh, and M. B. Srivastava, *"It's Different: Insights into Home Energy Consumption in India,"* BuildSys 2013 (`10.1145/2528282.2528293`) and Official Archive v1.0.0 (`10.5281/zenodo.24361973`).
-- **UK-DALE (CC BY 4.0):** J. Kelly and W. Knottenbelt, *Scientific Data* 2:150007, 2015 (`10.5286/ukerc.edc.000004`).
-- **REFIT (CC BY 4.0):** D. Murray et al., *Scientific Data* 3:160122, 2016 (`10.15129/9ab14b0e-19ac-4279-938f-27f643078cec`).
-- **IEDL (Article CC BY 4.0; dataset not publicly hosted):** D. R. Chavan, D. S. More, and A. M. Khot, *Energy Reports* 8:701–709, 2022 (`10.1016/j.egyr.2022.05.133`).
+- **iAWE (CC BY 4.0):** Batra et al., *BuildSys* 2013 (`10.5281/zenodo.24361973`).
+- **Prayas eMARC (Open Research / Harvard Dataverse):** Prayas (Energy Group), *Household energy consumption data: Processed data* (`10.7910/DVN/YJ5SP1`).
+- **IDEAL (CC BY 4.0):** Pullinger et al., *Scientific Data* 8:146, 2021 (`10.7488/ds/2836`).
+- **REFIT (CC BY 4.0):** Murray, Stankovic & Stankovic, *Scientific Data* 4:160122, 2017 (`10.15129/9ab14b0e-19ac-4279-938f-27f643078cec`).
+- **UK-DALE (CC BY 4.0):** Kelly & Knottenbelt, *Scientific Data* 2:150007, 2015 (`10.5286/ukerc.edc.000004`).
+- **ENERTALK (CC BY 4.0):** Shin et al., *Scientific Data* 6:193, 2019 (`10.1038/s41597-019-0212-5`).
+- **PRECON (Academic DUA):** Nadeem & Arshad, *ACM e-Energy '19* (LUMS Energy Informatics Group).
+- **Pecan Street Dataport (University Free = Non-Commercial Academic / Paid Commercial):** Pecan Street Inc. (`pecanstreet.org`).
+- **CEEW IRES 2020 & Mathura–Bareilly:** Agrawal et al., Harvard Dataverse (`10.7910/DVN/U8NYUP`, `10.7910/DVN/GOCHJH`).
+- **RESIDE-AC (CC0):** Tejaswini et al., *Energy Informatics* 5(S4), 2022 (`10.6084/m9.figshare.16869439`).
+- **IEDL (Paper CC BY 4.0; raw data author-gated):** Chavan, More & Khot, *Energy Reports* 8:701–709, 2022 (`10.1016/j.egyr.2022.05.133`).
