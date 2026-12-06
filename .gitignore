@@ -1,0 +1,87 @@
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# Raw and processed datasets (keep directory placeholders)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+*.gz
+*.h5
+*.hdf5
+*.parquet
+*.feather
+*.dat
+*.flac
+*.wav
+data/**/*.csv
+data/**/*.tsv
+data/**/*.json
+data/**/*.yaml
+data/**/*.yml
+
+# Checkpoints and serialized model artifacts
+checkpoints/*
+!checkpoints/.gitkeep
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+*.pkl
+*.joblib
+
+# Experiment run logs and large artifacts
+experiments/*
+!experiments/.gitkeep
+mlruns/
+wandb/
+runs/
+lightning_logs/
+*.tfevents*
+
+# Secrets and local environment configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+secrets/
+*credentials*.json
+*secret*
+
+# Python & Jupyter caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*.log
+

@@ -1,0 +1,28 @@
+# HYPOTHEX — Phase 1: Dataset Acquisition & Exploratory Data Analysis (EDA)
+# Recommended Python: 3.12.x (isolated virtual environment in .venv/)
+
+# Core numerical and tabular data processing
+numpy>=2.0.0,<3.0.0
+pandas>=2.2.0,<3.0.0
+scipy>=1.14.0,<2.0.0
+
+# Visualization
+matplotlib>=3.9.0,<4.0.0
+seaborn>=0.13.0,<1.0.0
+
+# Dataset formats, metadata, and reproducible download tooling
+h5py>=3.12.0,<4.0.0
+pyyaml>=6.0.2,<7.0.0
+requests>=2.32.0,<3.0.0
+tqdm>=4.66.0,<5.0.0
+
+# Interactive and reproducible notebook execution
+jupyterlab>=4.2.0,<5.0.0
+notebook>=7.2.0,<8.0.0
+ipykernel>=6.29.0,<7.0.0
+nbformat>=5.10.0,<6.0.0
+nbconvert>=7.16.0,<8.0.0
+
+# Testing
+pytest>=8.3.0,<9.0.0
+
