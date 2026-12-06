@@ -1,0 +1,144 @@
+# HYPOTHEX — Phase 2: iAWE Preprocessing & Windowing Configuration
+# Reproducible specification for leakage-free dataset preparation.
+
+dataset:
+  name: "iAWE"
+  version: "v1.0.0"
+  timezone: "Asia/Kolkata"
+  raw_electricity_dir: "data/raw/iawe/electricity"
+  processed_output_dir: "data/processed/iawe_6s"
+  checkpoint_dir: "data/processed/iawe_6s/checkpoints"
+  reports_dir: "reports"
+  chunk_size: 500000
+
+resampling:
+  primary_interval_seconds: 6
+  convention: "causal_right"  # Aggregates (T - dt, T] and labels bin with T (zero future leakage)
+  mains_max_raw_gap_seconds: 5  # Do not bridge missing EM6400 intervals beyond 5s polling jitter
+  aggregation: "mean"
+
+cleaning:
+  mysql_null_marker: "\\N"
+  plausible_year_min: 2013
+  plausible_year_max: 2013
+  # Channel-specific upper sanity ceilings (W) grounded in Phase 1B empirical tails & rated specs.
+  # Preserves genuine inrush spikes (e.g., fridge 879 W) while masking hardware saturation glitches.
+  channel_max_watts:
+    1: 10000.0   # Mains 1 (empirical max 4,233 W)
+    2: 10000.0   # Mains 2 (empirical max 6,391 W)
+    3: 1500.0    # Fridge (empirical max 879 W compressor inrush)
+    4: 3000.0    # AC 1 (empirical max 2,060 W)
+    5: 3000.0    # AC 2 (masks 5 corrupted spikes 3,244–5,207 W; p99.99 = 2,077 W)
+    7: 300.0     # Laptop computer (masks 3 negative rows; max 113 W)
+    10: 500.0    # Television (max 79.6 W)
+    11: 300.0    # Water filter RO pump (max 57.2 W)
+    12: 2500.0   # Water motor (masks 4 hardware saturation spikes: 4,095 & 32,513–32,767 W)
+
+targets:
+  mains_channels: [1, 2]
+  primary:
+    - name: "fridge"
+      channel: 3
+      on_threshold_w: 20.0
+      wall_switched: false
+    - name: "ac_1"
+      channel: 4
+      on_threshold_w: 50.0
+      wall_switched: true
+      inferred_off_mains_ceiling_w: 1000.0
+      inferred_off_mains_drop_w: 1000.0
+    - name: "ac_2"
+      channel: 5
+      on_threshold_w: 50.0
+      wall_switched: true
+      inferred_off_mains_ceiling_w: 1000.0
+      inferred_off_mains_drop_w: 1000.0
+    - name: "laptop"
+      channel: 7
+      on_threshold_w: 10.0
+      wall_switched: false
+    - name: "television"
+      channel: 10
+      on_threshold_w: 20.0
+      wall_switched: true
+      # 74 W TV is smaller than unmonitored background fluctuations (~200-400 W);
+      # Mains cannot safely verify TV OFF, so inferred OFF is intentionally disabled.
+      inferred_off_mains_ceiling_w: null
+      inferred_off_mains_drop_w: null
+
+  combined_ac:
+    enabled: true
+    name: "total_ac"
+    component_channels: [4, 5]
+    on_threshold_w: 50.0
+
+  experimental:
+    - name: "water_filter"
+      channel: 11
+      on_threshold_w: 10.0
+      wall_switched: false
+      min_split_direct_bins: 1000
+      min_split_on_bins: 100
+    - name: "water_motor"
+      channel: 12
+      on_threshold_w: 50.0
+      wall_switched: false
+      min_split_direct_bins: 1000
+      min_split_on_bins: 100
+
+quality_control:
+  # Point-level energy conservation check: flag submeter > mains_total + tolerance_w
+  energy_violation_tolerance_w: 100.0
+  # Buffer (in 6s bins) masked around any point-level energy violation to absorb transition edges
+  violation_edge_buffer_bins: 2
+  # Session/day-level skew quarantine: if a channel-day has >= 5% bins violating Mains + 100 W
+  # AND optimal cross-correlation lag >= 30 s (or r_lag0 < 0.25 with large lag), quarantine that day.
+  skew_day_violation_pct_threshold: 5.0
+  skew_day_min_violation_bins: 20
+  skew_day_min_lag_seconds: 30
+  skew_max_search_lag_seconds: 720
+  # Minimum absence duration (seconds) before a high-power wall-switched gap is evaluated for INFERRED_WALL_OFF
+  wall_off_min_gap_seconds: 120
+
+splits:
+  # Strict chronological splits with >= 1-hour purge buffers (600 x 6s bins) between splits.
+  # No sliding window may cross split boundaries.
+  purge_buffer_seconds: 3600
+  train:
+    start_ist: "2013-06-13 00:00:00"
+    end_ist: "2013-07-18 23:59:54"
+  val:
+    start_ist: "2013-07-19 01:00:00"  # 1h00m06s after train end
+    end_ist: "2013-07-26 23:59:54"
+  test:
+    start_ist: "2013-07-27 01:00:00"  # 1h00m06s after val end
+    end_ist: "2013-08-05 21:03:18"
+
+windowing:
+  # Lazy index-based sliding window configurations (no dense 3D materialization in RAM)
+  configurations:
+    s2p_midpoint_599:
+      window_length: 599
+      mode: "midpoint"        # target index = window_start + 299 (Paper 1 baseline, 29.9 min look-ahead)
+      stride: 1
+      require_complete_mains: true
+    s2pe_causal_512:
+      window_length: 512
+      mode: "endpoint"        # target index = window_start + 511 (causal streaming S2Pe, 51.2 min history)
+      stride: 1
+      require_complete_mains: true
+    ablation_causal_256:
+      window_length: 256
+      mode: "endpoint"        # 25.6 min ablation window
+      stride: 1
+      require_complete_mains: true
+    ablation_causal_1024:
+      window_length: 1024
+      mode: "endpoint"        # 102.4 min ablation window
+      stride: 1
+      require_complete_mains: true
+
+normalization:
+  method: "zscore"            # Fit strictly on training split valid readings only
+  eps: 1.0e-6
+  clip_inverse_non_negative: false  # Keep exact mathematical invertibility by default; optional non-neg clamp at inference

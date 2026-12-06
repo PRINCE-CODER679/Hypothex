@@ -7,8 +7,8 @@ HYPOTHEX investigates whether a shared **1D CNN – GRU – Attention** architec
 > **Current Project Status:**
 > - [x] **Phase 1A:** Conceptual literature review & architecture hypothesis ([RESEARCH_ANALYSIS.md](RESEARCH_ANALYSIS.md))
 > - [x] **Phase 1B:** Multi-dataset audit (`iAWE`, `UK-DALE`, `REFIT`, `IEDL`), official `iAWE` acquisition, chunked EDA pipeline, executed notebook, and empirical visualisations ([DATASET_ANALYSIS.md](DATASET_ANALYSIS.md))
-> - [ ] **Phase 2:** Leakage-free preprocessing pipeline (`src/preprocessing/`) — *awaiting review of EDA findings*
-> - [ ] **Phase 3:** Baseline reproduction (Paper 1 S2P CNN), ablations (`CNN`, `GRU`, `CNN-GRU`, `CNN-GRU-Attention`), and transfer learning evaluation
+> - [x] **Phase 2:** Leakage-free preprocessing pipeline, causal 6 s alignment, QC masking, chronological splits, lazy windowing, and unit verification ([PREPROCESSING_REPORT.md](PREPROCESSING_REPORT.md))
+> - [ ] **Phase 3:** Baseline reproduction (Paper 1 S2P CNN), ablations (`CNN`, `GRU`, `CNN-GRU`, `CNN-GRU-Attention`), and transfer learning evaluation — *awaiting review of Phase 2 preprocessing*
 > - [ ] **Phase 4:** Energy analytics, anomaly detection, and RAG-assisted dashboard application
 
 No model training or accuracy claims have been made yet.
@@ -21,19 +21,23 @@ No model training or accuracy claims have been made yet.
 Hypothex/
 ├── RESEARCH_ANALYSIS.md         # Literature review (3 core papers), hypothesis & candidate architecture
 ├── DATASET_ANALYSIS.md          # Multi-dataset audit, empirical iAWE EDA findings & preprocessing plan
+├── PREPROCESSING_REPORT.md      # Phase 2 cleaning, alignment, QC, split, windowing & scaler audit
 ├── README.md                    # Project overview and reproducibility guide
-├── requirements.txt             # Phase 1 data analysis, notebook, and testing dependencies
+├── configs/
+│   └── iawe_preprocessing.yaml  # Reproducible Phase 2 preprocessing & windowing specification
+├── requirements.txt             # Data analysis, preprocessing, notebook, and testing dependencies
 ├── .gitignore                   # Excludes .venv, raw/processed datasets, checkpoints, secrets & caches
 ├── data/
 │   ├── raw/                     # Downloaded archives & extracted CSVs (gitignored)
-│   └── processed/               # Intermediate EDA caches & future ML splits (gitignored)
+│   └── processed/               # Intermediate EDA caches & processed 6s splits (gitignored)
 ├── notebooks/
 │   └── 01_eda_iawe.ipynb        # Executed EDA notebook backed by chunked/cached audit artifacts
 ├── scripts/
 │   ├── download_datasets.py     # Reproducible iAWE downloader (Zenodo + IITGN SharePoint) & dataset audit
-│   └── run_eda_iawe.py          # Single-pass chunked CSV audit & checkpointed caching pipeline
+│   ├── run_eda_iawe.py          # Single-pass chunked CSV audit & checkpointed caching pipeline
+│   └── run_preprocessing.py     # Phase 2 CLI runner generating processed splits, scalers & audit reports
 ├── src/
-│   ├── preprocessing/           # Phase 2: cleaning, alignment, resampling & windowing
+│   ├── preprocessing/           # Phase 2: cleaning, causal alignment, QC, splits, scalers & lazy windowing
 │   ├── models/                  # Phase 3: S2P baselines & CNN-GRU-Attention architectures
 │   ├── training/                # Phase 3: training & transfer-learning loops
 │   └── evaluation/              # Phase 3: MAE, RMSE, ON/OFF F1, energy error & latency metrics
@@ -41,11 +45,14 @@ Hypothex/
 ├── reports/
 │   ├── iawe_channel_audit.csv   # Per-channel empirical audit table (all 12 iAWE channels)
 │   ├── iawe_eda_summary.json    # Machine-readable alignment, energy balance & diagnostic summary
+│   ├── preprocessing_summary.json   # Phase 2 cleaning, QC, split, windowing, scaler & runtime summary
+│   ├── preprocessing_daily_skew.csv # Per-day Ch 4, Ch 5 & Ch 12 clock-skew and violation diagnostics
 │   └── figures/                 # Real-data EDA figures (01–09) generated from official iAWE CSVs
 ├── checkpoints/                 # Trained model weights (gitignored)
 └── tests/
     ├── test_download_datasets.py
-    └── test_eda_iawe.py
+    ├── test_eda_iawe.py
+    └── test_preprocessing.py
 ```
 
 ---
@@ -85,7 +92,15 @@ python -m jupyter nbconvert --to notebook --execute --inplace notebooks/01_eda_i
 
 Or open `notebooks/01_eda_iawe.ipynb` interactively in JupyterLab (`jupyter lab`). All 9 figures are saved to `reports/figures/`.
 
-### 5. Run automated tests
+### 5. Run the Phase 2 leakage-free preprocessing pipeline
+
+```powershell
+python scripts/run_preprocessing.py --config configs/iawe_preprocessing.yaml
+```
+
+Cleans all monitored channels in `500,000`-row chunks (checkpointed under `data/processed/iawe_6s/checkpoints/`), aligns `Ch 1 + Ch 2` onto a strictly causal `6 s` grid (`(T - 6, T] -> T`), applies per-split QC & clock-skew quarantine, fits training-only scalers, writes `data/processed/iawe_6s/{train,val,test}.npz` + `scalers.json` + `metadata.json` (`13.84 MB` total, gitignored), and exports `reports/preprocessing_summary.json` and `reports/preprocessing_daily_skew.csv`.
+
+### 6. Run automated tests
 
 ```powershell
 pytest tests/ -v

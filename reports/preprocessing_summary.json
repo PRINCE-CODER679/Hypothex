@@ -1,0 +1,3719 @@
+{
+  "dataset": "iAWE",
+  "version": "v1.0.0",
+  "timezone": "Asia/Kolkata",
+  "resampling": {
+    "interval_seconds": 6,
+    "convention": "causal_right_(T-dt,T]->T",
+    "aggregation": "mean"
+  },
+  "cleaning_stats": {
+    "1": {
+      "channel": 1,
+      "label": "mains",
+      "raw_rows": 4391059,
+      "mysql_null_w_count": 20,
+      "invalid_timestamp_rows": 0,
+      "out_of_year_rows": 0,
+      "non_monotonic_inversions_raw": 0,
+      "duplicate_timestamps_removed": 0,
+      "negative_w_masked": 0,
+      "saturation_spike_w_masked": 0,
+      "max_watts_cap": 10000.0,
+      "retained_unique_timestamps": 4391059,
+      "retained_valid_w_rows": 4391039,
+      "raw_min_w": 0.0,
+      "raw_max_w": 4233.1899,
+      "clean_min_w": 0.0,
+      "clean_max_w": 4233.1899
+    },
+    "2": {
+      "channel": 2,
+      "label": "mains",
+      "raw_rows": 4391059,
+      "mysql_null_w_count": 48,
+      "invalid_timestamp_rows": 0,
+      "out_of_year_rows": 0,
+      "non_monotonic_inversions_raw": 0,
+      "duplicate_timestamps_removed": 0,
+      "negative_w_masked": 0,
+      "saturation_spike_w_masked": 0,
+      "max_watts_cap": 10000.0,
+      "retained_unique_timestamps": 4391059,
+      "retained_valid_w_rows": 4391011,
+      "raw_min_w": 0.0,
+      "raw_max_w": 6390.8701,
+      "clean_min_w": 0.0,
+      "clean_max_w": 6390.8701
+    },
+    "3": {
+      "channel": 3,
+      "label": "fridge",
+      "raw_rows": 4538844,
+      "mysql_null_w_count": 0,
+      "invalid_timestamp_rows": 0,
+      "out_of_year_rows": 0,
+      "non_monotonic_inversions_raw": 0,
+      "duplicate_timestamps_removed": 0,
+      "negative_w_masked": 0,
+      "saturation_spike_w_masked": 0,
+      "max_watts_cap": 1500.0,
+      "retained_unique_timestamps": 4538844,
+      "retained_valid_w_rows": 4538844,
+      "raw_min_w": 0.0,
+      "raw_max_w": 879.308,
+      "clean_min_w": 0.0,
+      "clean_max_w": 879.308
+    },
+    "4": {
+      "channel": 4,
+      "label": "air conditioner",
+      "raw_rows": 640250,
+      "mysql_null_w_count": 0,
+      "invalid_timestamp_rows": 0,
+      "out_of_year_rows": 0,
+      "non_monotonic_inversions_raw": 0,
+      "duplicate_timestamps_removed": 0,
+      "negative_w_masked": 0,
+      "saturation_spike_w_masked": 0,
+      "max_watts_cap": 3000.0,
+      "retained_unique_timestamps": 640250,
+      "retained_valid_w_rows": 640250,
+      "raw_min_w": 0.0,
+      "raw_max_w": 2060.26,
+      "clean_min_w": 0.0,
+      "clean_max_w": 2060.26
+    },
+    "5": {
+      "channel": 5,
+      "label": "air conditioner",
+      "raw_rows": 516704,
+      "mysql_null_w_count": 0,
+      "invalid_timestamp_rows": 0,
+      "out_of_year_rows": 0,
+      "non_monotonic_inversions_raw": 0,
+      "duplicate_timestamps_removed": 0,
+      "negative_w_masked": 0,
+      "saturation_spike_w_masked": 5,
+      "max_watts_cap": 3000.0,
+      "retained_unique_timestamps": 516704,
+      "retained_valid_w_rows": 516699,
+      "raw_min_w": 0.0,
+      "raw_max_w": 5207.115,
+      "clean_min_w": 0.0,
+      "clean_max_w": 2746.558
+    },
+    "7": {
+      "channel": 7,
+      "label": "laptop computer",
+      "raw_rows": 2550997,
+      "mysql_null_w_count": 0,
+      "invalid_timestamp_rows": 0,
+      "out_of_year_rows": 0,
+      "non_monotonic_inversions_raw": 0,
+      "duplicate_timestamps_removed": 0,
+      "negative_w_masked": 3,
+      "saturation_spike_w_masked": 0,
+      "max_watts_cap": 300.0,
+      "retained_unique_timestamps": 2550997,
+      "retained_valid_w_rows": 2550994,
+      "raw_min_w": -48.928,
+      "raw_max_w": 113.262,
+      "clean_min_w": 0.0,
+      "clean_max_w": 113.262
+    },
+    "10": {
+      "channel": 10,
+      "label": "television",
+      "raw_rows": 428937,
+      "mysql_null_w_count": 0,
+      "invalid_timestamp_rows": 0,
+      "out_of_year_rows": 0,
+      "non_monotonic_inversions_raw": 0,
+      "duplicate_timestamps_removed": 0,
+      "negative_w_masked": 0,
+      "saturation_spike_w_masked": 0,
+      "max_watts_cap": 500.0,
+      "retained_unique_timestamps": 428937,
+      "retained_valid_w_rows": 428937,
+      "raw_min_w": 0.0,
+      "raw_max_w": 79.622,
+      "clean_min_w": 0.0,
+      "clean_max_w": 79.622
+    },
+    "11": {
+      "channel": 11,
+      "label": "water filter",
+      "raw_rows": 1694622,
+      "mysql_null_w_count": 0,
+      "invalid_timestamp_rows": 0,
+      "out_of_year_rows": 0,
+      "non_monotonic_inversions_raw": 0,
+      "duplicate_timestamps_removed": 0,
+      "negative_w_masked": 0,
+      "saturation_spike_w_masked": 0,
+      "max_watts_cap": 300.0,
+      "retained_unique_timestamps": 1694622,
+      "retained_valid_w_rows": 1694622,
+      "raw_min_w": 0.0,
+      "raw_max_w": 57.232,
+      "clean_min_w": 0.0,
+      "clean_max_w": 57.232
+    },
+    "12": {
+      "channel": 12,
+      "label": "water motor",
+      "raw_rows": 448809,
+      "mysql_null_w_count": 0,
+      "invalid_timestamp_rows": 0,
+      "out_of_year_rows": 0,
+      "non_monotonic_inversions_raw": 63,
+      "duplicate_timestamps_removed": 997,
+      "negative_w_masked": 0,
+      "saturation_spike_w_masked": 4,
+      "max_watts_cap": 2500.0,
+      "retained_unique_timestamps": 447812,
+      "retained_valid_w_rows": 447808,
+      "raw_min_w": 0.0,
+      "raw_max_w": 32767.0,
+      "clean_min_w": 0.0,
+      "clean_max_w": 1095.0
+    }
+  },
+  "checkpoint_hits": [
+    1
+  ],
+  "mains_alignment": {
+    "m1_unique_ts": 4391059,
+    "m2_unique_ts": 4391059,
+    "common_timestamps": 4391059,
+    "dropped_unpaired_m1": 0,
+    "dropped_unpaired_m2": 0,
+    "dropped_nan_in_either_mains": 48,
+    "aligned_valid_1s_rows": 4391011,
+    "interval_seconds": 6,
+    "resampling_convention": "causal_right_(T-dt,T]->T",
+    "grid_start_ts": 1371061800,
+    "grid_end_ts": 1375716798,
+    "grid_total_bins": 775834,
+    "grid_valid_mains_bins": 747122,
+    "grid_missing_mains_bins": 28712,
+    "grid_valid_pct": 96.3,
+    "combined_mean_w": 713.06,
+    "combined_median_w": 415.75,
+    "combined_p95_w": 2550.68,
+    "combined_max_w": 8628.07
+  },
+  "purge_buffer_audit": {
+    "purge_buffer_required_seconds": 3600,
+    "train_to_val_gap_seconds": 3606,
+    "val_to_test_gap_seconds": 3606
+  },
+  "quality_control_overall": {
+    "fridge": {
+      "channel": 3,
+      "total_split_grid_bins": 774634,
+      "mains_valid_bins": 745922,
+      "raw_measured_bins_on_valid_mains": 703292,
+      "raw_measured_pct_of_valid_mains": 94.28,
+      "point_energy_violation_bins": 0,
+      "edge_buffered_violation_bins": 0,
+      "quarantined_skew_days": [],
+      "quarantined_skew_bins": 0,
+      "retained_direct_valid_bins": 703292,
+      "retained_direct_pct_of_valid_mains": 94.28,
+      "inferred_wall_off_bins": 0,
+      "inferred_wall_off_pct_of_valid_mains": 0.0,
+      "unknown_or_dropout_bins": 42630,
+      "total_usable_with_inferred_off_bins": 703292,
+      "total_usable_with_inferred_off_pct": 94.28,
+      "per_split": {
+        "train": {
+          "name": "fridge",
+          "channel": 3,
+          "total_grid_bins": 518400,
+          "mains_valid_bins": 495301,
+          "raw_measured_bins_on_valid_mains": 465524,
+          "raw_measured_pct_of_valid_mains": 93.99,
+          "point_energy_violation_bins": 0,
+          "edge_buffered_violation_bins": 0,
+          "quarantined_skew_days": [],
+          "quarantined_skew_bins": 0,
+          "retained_direct_valid_bins": 465524,
+          "retained_direct_pct_of_valid_mains": 93.99,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_valid_mains": 0.0,
+          "unknown_or_dropout_bins": 29777,
+          "total_usable_with_inferred_off_bins": 465524,
+          "total_usable_with_inferred_off_pct": 93.99
+        },
+        "val": {
+          "name": "fridge",
+          "channel": 3,
+          "total_grid_bins": 114600,
+          "mains_valid_bins": 113307,
+          "raw_measured_bins_on_valid_mains": 106175,
+          "raw_measured_pct_of_valid_mains": 93.71,
+          "point_energy_violation_bins": 0,
+          "edge_buffered_violation_bins": 0,
+          "quarantined_skew_days": [],
+          "quarantined_skew_bins": 0,
+          "retained_direct_valid_bins": 106175,
+          "retained_direct_pct_of_valid_mains": 93.71,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_valid_mains": 0.0,
+          "unknown_or_dropout_bins": 7132,
+          "total_usable_with_inferred_off_bins": 106175,
+          "total_usable_with_inferred_off_pct": 93.71
+        },
+        "test": {
+          "name": "fridge",
+          "channel": 3,
+          "total_grid_bins": 141634,
+          "mains_valid_bins": 137314,
+          "raw_measured_bins_on_valid_mains": 131593,
+          "raw_measured_pct_of_valid_mains": 95.83,
+          "point_energy_violation_bins": 0,
+          "edge_buffered_violation_bins": 0,
+          "quarantined_skew_days": [],
+          "quarantined_skew_bins": 0,
+          "retained_direct_valid_bins": 131593,
+          "retained_direct_pct_of_valid_mains": 95.83,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_valid_mains": 0.0,
+          "unknown_or_dropout_bins": 5721,
+          "total_usable_with_inferred_off_bins": 131593,
+          "total_usable_with_inferred_off_pct": 95.83
+        }
+      }
+    },
+    "ac_1": {
+      "channel": 4,
+      "total_split_grid_bins": 774634,
+      "mains_valid_bins": 745922,
+      "raw_measured_bins_on_valid_mains": 57150,
+      "raw_measured_pct_of_valid_mains": 7.66,
+      "point_energy_violation_bins": 386,
+      "edge_buffered_violation_bins": 574,
+      "quarantined_skew_days": [
+        "2013-07-01",
+        "2013-07-24"
+      ],
+      "quarantined_skew_bins": 2856,
+      "retained_direct_valid_bins": 54015,
+      "retained_direct_pct_of_valid_mains": 7.24,
+      "inferred_wall_off_bins": 594761,
+      "inferred_wall_off_pct_of_valid_mains": 79.74,
+      "unknown_or_dropout_bins": 94011,
+      "total_usable_with_inferred_off_bins": 648776,
+      "total_usable_with_inferred_off_pct": 86.98,
+      "per_split": {
+        "train": {
+          "name": "ac_1",
+          "channel": 4,
+          "total_grid_bins": 518400,
+          "mains_valid_bins": 495301,
+          "raw_measured_bins_on_valid_mains": 38877,
+          "raw_measured_pct_of_valid_mains": 7.85,
+          "point_energy_violation_bins": 282,
+          "edge_buffered_violation_bins": 404,
+          "quarantined_skew_days": [
+            "2013-07-01"
+          ],
+          "quarantined_skew_bins": 1926,
+          "retained_direct_valid_bins": 36755,
+          "retained_direct_pct_of_valid_mains": 7.42,
+          "inferred_wall_off_bins": 409222,
+          "inferred_wall_off_pct_of_valid_mains": 82.62,
+          "unknown_or_dropout_bins": 47202,
+          "total_usable_with_inferred_off_bins": 445977,
+          "total_usable_with_inferred_off_pct": 90.04
+        },
+        "val": {
+          "name": "ac_1",
+          "channel": 4,
+          "total_grid_bins": 114600,
+          "mains_valid_bins": 113307,
+          "raw_measured_bins_on_valid_mains": 6563,
+          "raw_measured_pct_of_valid_mains": 5.79,
+          "point_energy_violation_bins": 84,
+          "edge_buffered_violation_bins": 120,
+          "quarantined_skew_days": [
+            "2013-07-24"
+          ],
+          "quarantined_skew_bins": 930,
+          "retained_direct_valid_bins": 5600,
+          "retained_direct_pct_of_valid_mains": 4.94,
+          "inferred_wall_off_bins": 63936,
+          "inferred_wall_off_pct_of_valid_mains": 56.43,
+          "unknown_or_dropout_bins": 42808,
+          "total_usable_with_inferred_off_bins": 69536,
+          "total_usable_with_inferred_off_pct": 61.37
+        },
+        "test": {
+          "name": "ac_1",
+          "channel": 4,
+          "total_grid_bins": 141634,
+          "mains_valid_bins": 137314,
+          "raw_measured_bins_on_valid_mains": 11710,
+          "raw_measured_pct_of_valid_mains": 8.53,
+          "point_energy_violation_bins": 20,
+          "edge_buffered_violation_bins": 50,
+          "quarantined_skew_days": [],
+          "quarantined_skew_bins": 0,
+          "retained_direct_valid_bins": 11660,
+          "retained_direct_pct_of_valid_mains": 8.49,
+          "inferred_wall_off_bins": 121603,
+          "inferred_wall_off_pct_of_valid_mains": 88.56,
+          "unknown_or_dropout_bins": 4001,
+          "total_usable_with_inferred_off_bins": 133263,
+          "total_usable_with_inferred_off_pct": 97.05
+        }
+      }
+    },
+    "ac_2": {
+      "channel": 5,
+      "total_split_grid_bins": 774634,
+      "mains_valid_bins": 745922,
+      "raw_measured_bins_on_valid_mains": 73798,
+      "raw_measured_pct_of_valid_mains": 9.89,
+      "point_energy_violation_bins": 2372,
+      "edge_buffered_violation_bins": 4267,
+      "quarantined_skew_days": [
+        "2013-07-02",
+        "2013-07-16",
+        "2013-07-22",
+        "2013-07-24"
+      ],
+      "quarantined_skew_bins": 7885,
+      "retained_direct_valid_bins": 63384,
+      "retained_direct_pct_of_valid_mains": 8.5,
+      "inferred_wall_off_bins": 372998,
+      "inferred_wall_off_pct_of_valid_mains": 50.0,
+      "unknown_or_dropout_bins": 299126,
+      "total_usable_with_inferred_off_bins": 436382,
+      "total_usable_with_inferred_off_pct": 58.5,
+      "per_split": {
+        "train": {
+          "name": "ac_2",
+          "channel": 5,
+          "total_grid_bins": 518400,
+          "mains_valid_bins": 495301,
+          "raw_measured_bins_on_valid_mains": 56944,
+          "raw_measured_pct_of_valid_mains": 11.5,
+          "point_energy_violation_bins": 1686,
+          "edge_buffered_violation_bins": 3150,
+          "quarantined_skew_days": [
+            "2013-07-02",
+            "2013-07-16"
+          ],
+          "quarantined_skew_bins": 6215,
+          "retained_direct_valid_bins": 48808,
+          "retained_direct_pct_of_valid_mains": 9.85,
+          "inferred_wall_off_bins": 262867,
+          "inferred_wall_off_pct_of_valid_mains": 53.07,
+          "unknown_or_dropout_bins": 175490,
+          "total_usable_with_inferred_off_bins": 311675,
+          "total_usable_with_inferred_off_pct": 62.93
+        },
+        "val": {
+          "name": "ac_2",
+          "channel": 5,
+          "total_grid_bins": 114600,
+          "mains_valid_bins": 113307,
+          "raw_measured_bins_on_valid_mains": 6006,
+          "raw_measured_pct_of_valid_mains": 5.3,
+          "point_energy_violation_bins": 469,
+          "edge_buffered_violation_bins": 630,
+          "quarantined_skew_days": [
+            "2013-07-22",
+            "2013-07-24"
+          ],
+          "quarantined_skew_bins": 1670,
+          "retained_direct_valid_bins": 4215,
+          "retained_direct_pct_of_valid_mains": 3.72,
+          "inferred_wall_off_bins": 50785,
+          "inferred_wall_off_pct_of_valid_mains": 44.82,
+          "unknown_or_dropout_bins": 56516,
+          "total_usable_with_inferred_off_bins": 55000,
+          "total_usable_with_inferred_off_pct": 48.54
+        },
+        "test": {
+          "name": "ac_2",
+          "channel": 5,
+          "total_grid_bins": 141634,
+          "mains_valid_bins": 137314,
+          "raw_measured_bins_on_valid_mains": 10848,
+          "raw_measured_pct_of_valid_mains": 7.9,
+          "point_energy_violation_bins": 217,
+          "edge_buffered_violation_bins": 487,
+          "quarantined_skew_days": [],
+          "quarantined_skew_bins": 0,
+          "retained_direct_valid_bins": 10361,
+          "retained_direct_pct_of_valid_mains": 7.55,
+          "inferred_wall_off_bins": 59346,
+          "inferred_wall_off_pct_of_valid_mains": 43.22,
+          "unknown_or_dropout_bins": 67120,
+          "total_usable_with_inferred_off_bins": 69707,
+          "total_usable_with_inferred_off_pct": 50.76
+        }
+      }
+    },
+    "laptop": {
+      "channel": 7,
+      "total_split_grid_bins": 774634,
+      "mains_valid_bins": 745922,
+      "raw_measured_bins_on_valid_mains": 367745,
+      "raw_measured_pct_of_valid_mains": 49.3,
+      "point_energy_violation_bins": 0,
+      "edge_buffered_violation_bins": 0,
+      "quarantined_skew_days": [],
+      "quarantined_skew_bins": 0,
+      "retained_direct_valid_bins": 367745,
+      "retained_direct_pct_of_valid_mains": 49.3,
+      "inferred_wall_off_bins": 0,
+      "inferred_wall_off_pct_of_valid_mains": 0.0,
+      "unknown_or_dropout_bins": 378177,
+      "total_usable_with_inferred_off_bins": 367745,
+      "total_usable_with_inferred_off_pct": 49.3,
+      "per_split": {
+        "train": {
+          "name": "laptop",
+          "channel": 7,
+          "total_grid_bins": 518400,
+          "mains_valid_bins": 495301,
+          "raw_measured_bins_on_valid_mains": 256225,
+          "raw_measured_pct_of_valid_mains": 51.73,
+          "point_energy_violation_bins": 0,
+          "edge_buffered_violation_bins": 0,
+          "quarantined_skew_days": [],
+          "quarantined_skew_bins": 0,
+          "retained_direct_valid_bins": 256225,
+          "retained_direct_pct_of_valid_mains": 51.73,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_valid_mains": 0.0,
+          "unknown_or_dropout_bins": 239076,
+          "total_usable_with_inferred_off_bins": 256225,
+          "total_usable_with_inferred_off_pct": 51.73
+        },
+        "val": {
+          "name": "laptop",
+          "channel": 7,
+          "total_grid_bins": 114600,
+          "mains_valid_bins": 113307,
+          "raw_measured_bins_on_valid_mains": 44136,
+          "raw_measured_pct_of_valid_mains": 38.95,
+          "point_energy_violation_bins": 0,
+          "edge_buffered_violation_bins": 0,
+          "quarantined_skew_days": [],
+          "quarantined_skew_bins": 0,
+          "retained_direct_valid_bins": 44136,
+          "retained_direct_pct_of_valid_mains": 38.95,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_valid_mains": 0.0,
+          "unknown_or_dropout_bins": 69171,
+          "total_usable_with_inferred_off_bins": 44136,
+          "total_usable_with_inferred_off_pct": 38.95
+        },
+        "test": {
+          "name": "laptop",
+          "channel": 7,
+          "total_grid_bins": 141634,
+          "mains_valid_bins": 137314,
+          "raw_measured_bins_on_valid_mains": 67384,
+          "raw_measured_pct_of_valid_mains": 49.07,
+          "point_energy_violation_bins": 0,
+          "edge_buffered_violation_bins": 0,
+          "quarantined_skew_days": [],
+          "quarantined_skew_bins": 0,
+          "retained_direct_valid_bins": 67384,
+          "retained_direct_pct_of_valid_mains": 49.07,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_valid_mains": 0.0,
+          "unknown_or_dropout_bins": 69930,
+          "total_usable_with_inferred_off_bins": 67384,
+          "total_usable_with_inferred_off_pct": 49.07
+        }
+      }
+    },
+    "television": {
+      "channel": 10,
+      "total_split_grid_bins": 774634,
+      "mains_valid_bins": 745922,
+      "raw_measured_bins_on_valid_mains": 70654,
+      "raw_measured_pct_of_valid_mains": 9.47,
+      "point_energy_violation_bins": 0,
+      "edge_buffered_violation_bins": 0,
+      "quarantined_skew_days": [],
+      "quarantined_skew_bins": 0,
+      "retained_direct_valid_bins": 70654,
+      "retained_direct_pct_of_valid_mains": 9.47,
+      "inferred_wall_off_bins": 0,
+      "inferred_wall_off_pct_of_valid_mains": 0.0,
+      "unknown_or_dropout_bins": 675268,
+      "total_usable_with_inferred_off_bins": 70654,
+      "total_usable_with_inferred_off_pct": 9.47,
+      "per_split": {
+        "train": {
+          "name": "television",
+          "channel": 10,
+          "total_grid_bins": 518400,
+          "mains_valid_bins": 495301,
+          "raw_measured_bins_on_valid_mains": 37536,
+          "raw_measured_pct_of_valid_mains": 7.58,
+          "point_energy_violation_bins": 0,
+          "edge_buffered_violation_bins": 0,
+          "quarantined_skew_days": [],
+          "quarantined_skew_bins": 0,
+          "retained_direct_valid_bins": 37536,
+          "retained_direct_pct_of_valid_mains": 7.58,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_valid_mains": 0.0,
+          "unknown_or_dropout_bins": 457765,
+          "total_usable_with_inferred_off_bins": 37536,
+          "total_usable_with_inferred_off_pct": 7.58
+        },
+        "val": {
+          "name": "television",
+          "channel": 10,
+          "total_grid_bins": 114600,
+          "mains_valid_bins": 113307,
+          "raw_measured_bins_on_valid_mains": 14979,
+          "raw_measured_pct_of_valid_mains": 13.22,
+          "point_energy_violation_bins": 0,
+          "edge_buffered_violation_bins": 0,
+          "quarantined_skew_days": [],
+          "quarantined_skew_bins": 0,
+          "retained_direct_valid_bins": 14979,
+          "retained_direct_pct_of_valid_mains": 13.22,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_valid_mains": 0.0,
+          "unknown_or_dropout_bins": 98328,
+          "total_usable_with_inferred_off_bins": 14979,
+          "total_usable_with_inferred_off_pct": 13.22
+        },
+        "test": {
+          "name": "television",
+          "channel": 10,
+          "total_grid_bins": 141634,
+          "mains_valid_bins": 137314,
+          "raw_measured_bins_on_valid_mains": 18139,
+          "raw_measured_pct_of_valid_mains": 13.21,
+          "point_energy_violation_bins": 0,
+          "edge_buffered_violation_bins": 0,
+          "quarantined_skew_days": [],
+          "quarantined_skew_bins": 0,
+          "retained_direct_valid_bins": 18139,
+          "retained_direct_pct_of_valid_mains": 13.21,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_valid_mains": 0.0,
+          "unknown_or_dropout_bins": 119175,
+          "total_usable_with_inferred_off_bins": 18139,
+          "total_usable_with_inferred_off_pct": 13.21
+        }
+      }
+    },
+    "water_filter": {
+      "channel": 11,
+      "total_split_grid_bins": 774634,
+      "mains_valid_bins": 745922,
+      "raw_measured_bins_on_valid_mains": 297011,
+      "raw_measured_pct_of_valid_mains": 39.82,
+      "point_energy_violation_bins": 0,
+      "edge_buffered_violation_bins": 0,
+      "quarantined_skew_days": [],
+      "quarantined_skew_bins": 0,
+      "retained_direct_valid_bins": 297011,
+      "retained_direct_pct_of_valid_mains": 39.82,
+      "inferred_wall_off_bins": 0,
+      "inferred_wall_off_pct_of_valid_mains": 0.0,
+      "unknown_or_dropout_bins": 448911,
+      "total_usable_with_inferred_off_bins": 297011,
+      "total_usable_with_inferred_off_pct": 39.82,
+      "per_split": {
+        "train": {
+          "name": "water_filter",
+          "channel": 11,
+          "total_grid_bins": 518400,
+          "mains_valid_bins": 495301,
+          "raw_measured_bins_on_valid_mains": 77636,
+          "raw_measured_pct_of_valid_mains": 15.67,
+          "point_energy_violation_bins": 0,
+          "edge_buffered_violation_bins": 0,
+          "quarantined_skew_days": [],
+          "quarantined_skew_bins": 0,
+          "retained_direct_valid_bins": 77636,
+          "retained_direct_pct_of_valid_mains": 15.67,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_valid_mains": 0.0,
+          "unknown_or_dropout_bins": 417665,
+          "total_usable_with_inferred_off_bins": 77636,
+          "total_usable_with_inferred_off_pct": 15.67
+        },
+        "val": {
+          "name": "water_filter",
+          "channel": 11,
+          "total_grid_bins": 114600,
+          "mains_valid_bins": 113307,
+          "raw_measured_bins_on_valid_mains": 101321,
+          "raw_measured_pct_of_valid_mains": 89.42,
+          "point_energy_violation_bins": 0,
+          "edge_buffered_violation_bins": 0,
+          "quarantined_skew_days": [],
+          "quarantined_skew_bins": 0,
+          "retained_direct_valid_bins": 101321,
+          "retained_direct_pct_of_valid_mains": 89.42,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_valid_mains": 0.0,
+          "unknown_or_dropout_bins": 11986,
+          "total_usable_with_inferred_off_bins": 101321,
+          "total_usable_with_inferred_off_pct": 89.42
+        },
+        "test": {
+          "name": "water_filter",
+          "channel": 11,
+          "total_grid_bins": 141634,
+          "mains_valid_bins": 137314,
+          "raw_measured_bins_on_valid_mains": 118054,
+          "raw_measured_pct_of_valid_mains": 85.97,
+          "point_energy_violation_bins": 0,
+          "edge_buffered_violation_bins": 0,
+          "quarantined_skew_days": [],
+          "quarantined_skew_bins": 0,
+          "retained_direct_valid_bins": 118054,
+          "retained_direct_pct_of_valid_mains": 85.97,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_valid_mains": 0.0,
+          "unknown_or_dropout_bins": 19260,
+          "total_usable_with_inferred_off_bins": 118054,
+          "total_usable_with_inferred_off_pct": 85.97
+        }
+      }
+    },
+    "water_motor": {
+      "channel": 12,
+      "total_split_grid_bins": 774634,
+      "mains_valid_bins": 745922,
+      "raw_measured_bins_on_valid_mains": 282491,
+      "raw_measured_pct_of_valid_mains": 37.87,
+      "point_energy_violation_bins": 25,
+      "edge_buffered_violation_bins": 46,
+      "quarantined_skew_days": [],
+      "quarantined_skew_bins": 0,
+      "retained_direct_valid_bins": 282445,
+      "retained_direct_pct_of_valid_mains": 37.87,
+      "inferred_wall_off_bins": 0,
+      "inferred_wall_off_pct_of_valid_mains": 0.0,
+      "unknown_or_dropout_bins": 463431,
+      "total_usable_with_inferred_off_bins": 282445,
+      "total_usable_with_inferred_off_pct": 37.87,
+      "per_split": {
+        "train": {
+          "name": "water_motor",
+          "channel": 12,
+          "total_grid_bins": 518400,
+          "mains_valid_bins": 495301,
+          "raw_measured_bins_on_valid_mains": 282491,
+          "raw_measured_pct_of_valid_mains": 57.03,
+          "point_energy_violation_bins": 25,
+          "edge_buffered_violation_bins": 46,
+          "quarantined_skew_days": [],
+          "quarantined_skew_bins": 0,
+          "retained_direct_valid_bins": 282445,
+          "retained_direct_pct_of_valid_mains": 57.02,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_valid_mains": 0.0,
+          "unknown_or_dropout_bins": 212810,
+          "total_usable_with_inferred_off_bins": 282445,
+          "total_usable_with_inferred_off_pct": 57.02
+        },
+        "val": {
+          "name": "water_motor",
+          "channel": 12,
+          "total_grid_bins": 114600,
+          "mains_valid_bins": 113307,
+          "raw_measured_bins_on_valid_mains": 0,
+          "raw_measured_pct_of_valid_mains": 0.0,
+          "point_energy_violation_bins": 0,
+          "edge_buffered_violation_bins": 0,
+          "quarantined_skew_days": [],
+          "quarantined_skew_bins": 0,
+          "retained_direct_valid_bins": 0,
+          "retained_direct_pct_of_valid_mains": 0.0,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_valid_mains": 0.0,
+          "unknown_or_dropout_bins": 113307,
+          "total_usable_with_inferred_off_bins": 0,
+          "total_usable_with_inferred_off_pct": 0.0
+        },
+        "test": {
+          "name": "water_motor",
+          "channel": 12,
+          "total_grid_bins": 141634,
+          "mains_valid_bins": 137314,
+          "raw_measured_bins_on_valid_mains": 0,
+          "raw_measured_pct_of_valid_mains": 0.0,
+          "point_energy_violation_bins": 0,
+          "edge_buffered_violation_bins": 0,
+          "quarantined_skew_days": [],
+          "quarantined_skew_bins": 0,
+          "retained_direct_valid_bins": 0,
+          "retained_direct_pct_of_valid_mains": 0.0,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_valid_mains": 0.0,
+          "unknown_or_dropout_bins": 137314,
+          "total_usable_with_inferred_off_bins": 0,
+          "total_usable_with_inferred_off_pct": 0.0
+        }
+      }
+    }
+  },
+  "combined_ac_qc_by_split": {
+    "train": {
+      "name": "total_ac",
+      "component_channels": [
+        4,
+        5
+      ],
+      "mains_valid_bins": 495301,
+      "direct_both_valid_bins": 17457,
+      "direct_both_valid_pct": 3.52,
+      "usable_with_inferred_off_bins": 277904,
+      "usable_with_inferred_off_pct": 56.11,
+      "sum_energy_violation_bins": 136,
+      "unknown_or_masked_bins": 217397
+    },
+    "val": {
+      "name": "total_ac",
+      "component_channels": [
+        4,
+        5
+      ],
+      "mains_valid_bins": 113307,
+      "direct_both_valid_bins": 2479,
+      "direct_both_valid_pct": 2.19,
+      "usable_with_inferred_off_bins": 51993,
+      "usable_with_inferred_off_pct": 45.89,
+      "sum_energy_violation_bins": 32,
+      "unknown_or_masked_bins": 61314
+    },
+    "test": {
+      "name": "total_ac",
+      "component_channels": [
+        4,
+        5
+      ],
+      "mains_valid_bins": 137314,
+      "direct_both_valid_bins": 6580,
+      "direct_both_valid_pct": 4.79,
+      "usable_with_inferred_off_bins": 67288,
+      "usable_with_inferred_off_pct": 49.0,
+      "sum_energy_violation_bins": 106,
+      "unknown_or_masked_bins": 70026
+    }
+  },
+  "experimental_target_decisions": {
+    "water_filter": {
+      "channel": 11,
+      "included_in_processed_splits": true,
+      "min_split_direct_bins": 1000,
+      "min_split_on_bins": 100,
+      "per_split": {
+        "train": {
+          "direct_valid_bins": 77636,
+          "direct_on_bins": 866,
+          "direct_operating_cycles": 116,
+          "meets_direct_threshold": true,
+          "meets_on_threshold": true
+        },
+        "val": {
+          "direct_valid_bins": 101321,
+          "direct_on_bins": 906,
+          "direct_operating_cycles": 131,
+          "meets_direct_threshold": true,
+          "meets_on_threshold": true
+        },
+        "test": {
+          "direct_valid_bins": 118054,
+          "direct_on_bins": 1117,
+          "direct_operating_cycles": 164,
+          "meets_direct_threshold": true,
+          "meets_on_threshold": true
+        }
+      },
+      "reason": "Passed direct-label and active-ON coverage thresholds across train, val, and test."
+    },
+    "water_motor": {
+      "channel": 12,
+      "included_in_processed_splits": false,
+      "min_split_direct_bins": 1000,
+      "min_split_on_bins": 100,
+      "per_split": {
+        "train": {
+          "direct_valid_bins": 282445,
+          "direct_on_bins": 1413,
+          "direct_operating_cycles": 32,
+          "meets_direct_threshold": true,
+          "meets_on_threshold": true
+        },
+        "val": {
+          "direct_valid_bins": 0,
+          "direct_on_bins": 0,
+          "direct_operating_cycles": 0,
+          "meets_direct_threshold": false,
+          "meets_on_threshold": false
+        },
+        "test": {
+          "direct_valid_bins": 0,
+          "direct_on_bins": 0,
+          "direct_operating_cycles": 0,
+          "meets_direct_threshold": false,
+          "meets_on_threshold": false
+        }
+      },
+      "reason": "Excluded from main chronological split: val: direct_valid_bins=0 < required 1000; val: direct_on_bins=0 < required 100; test: direct_valid_bins=0 < required 1000; test: direct_on_bins=0 < required 100"
+    }
+  },
+  "retained_target_names": [
+    "fridge",
+    "ac_1",
+    "ac_2",
+    "laptop",
+    "television",
+    "total_ac",
+    "water_filter"
+  ],
+  "target_configurations": {
+    "primary_5": [
+      "fridge",
+      "ac_1",
+      "ac_2",
+      "laptop",
+      "television"
+    ],
+    "combined_ac_4": [
+      "fridge",
+      "total_ac",
+      "laptop",
+      "television"
+    ],
+    "primary_plus_experimental": [
+      "fridge",
+      "ac_1",
+      "ac_2",
+      "laptop",
+      "television",
+      "water_filter"
+    ]
+  },
+  "split_statistics": {
+    "train": {
+      "split": "train",
+      "start_ist": "2013-06-13 00:00:00",
+      "end_ist": "2013-07-18 23:59:54",
+      "start_ts": 1371061800,
+      "end_ts": 1374172194,
+      "total_grid_bins": 518400,
+      "duration_days": 36.0,
+      "mains_valid_bins": 495301,
+      "mains_missing_bins": 23099,
+      "mains_valid_pct": 95.54,
+      "mains_mean_w": 753.04,
+      "mains_median_w": 422.7,
+      "mains_p95_w": 2587.63,
+      "mains_max_w": 8628.07,
+      "targets": {
+        "fridge": {
+          "on_threshold_w": 20.0,
+          "direct_valid_bins": 465524,
+          "direct_valid_pct_of_mains": 93.99,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_mains": 0.0,
+          "usable_with_inferred_off_bins": 465524,
+          "usable_with_inferred_off_pct_of_mains": 93.99,
+          "masked_skew_or_ec_bins": 0,
+          "unknown_or_dropout_bins": 29777,
+          "masked_anomaly_bins": 23099,
+          "direct_on_bins": 296830,
+          "direct_on_pct_of_direct": 63.76,
+          "direct_operating_cycles": 1087,
+          "direct_mean_w": 59.34,
+          "direct_median_w": 79.59,
+          "direct_p95_w": 125.98,
+          "direct_max_w": 360.29,
+          "usable_with_inferred_off_mean_w": 59.34
+        },
+        "ac_1": {
+          "on_threshold_w": 50.0,
+          "direct_valid_bins": 36755,
+          "direct_valid_pct_of_mains": 7.42,
+          "inferred_wall_off_bins": 409222,
+          "inferred_wall_off_pct_of_mains": 82.62,
+          "usable_with_inferred_off_bins": 445977,
+          "usable_with_inferred_off_pct_of_mains": 90.04,
+          "masked_skew_or_ec_bins": 2122,
+          "unknown_or_dropout_bins": 47202,
+          "masked_anomaly_bins": 23099,
+          "direct_on_bins": 36755,
+          "direct_on_pct_of_direct": 100.0,
+          "direct_operating_cycles": 45,
+          "direct_mean_w": 1717.87,
+          "direct_median_w": 1768.21,
+          "direct_p95_w": 1894.16,
+          "direct_max_w": 2059.27,
+          "usable_with_inferred_off_mean_w": 141.58
+        },
+        "ac_2": {
+          "on_threshold_w": 50.0,
+          "direct_valid_bins": 48808,
+          "direct_valid_pct_of_mains": 9.85,
+          "inferred_wall_off_bins": 262867,
+          "inferred_wall_off_pct_of_mains": 53.07,
+          "usable_with_inferred_off_bins": 311675,
+          "usable_with_inferred_off_pct_of_mains": 62.93,
+          "masked_skew_or_ec_bins": 8136,
+          "unknown_or_dropout_bins": 175490,
+          "masked_anomaly_bins": 23099,
+          "direct_on_bins": 48808,
+          "direct_on_pct_of_direct": 100.0,
+          "direct_operating_cycles": 132,
+          "direct_mean_w": 1303.83,
+          "direct_median_w": 1652.64,
+          "direct_p95_w": 1856.16,
+          "direct_max_w": 2051.49,
+          "usable_with_inferred_off_mean_w": 204.18
+        },
+        "laptop": {
+          "on_threshold_w": 10.0,
+          "direct_valid_bins": 256225,
+          "direct_valid_pct_of_mains": 51.73,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_mains": 0.0,
+          "usable_with_inferred_off_bins": 256225,
+          "usable_with_inferred_off_pct_of_mains": 51.73,
+          "masked_skew_or_ec_bins": 0,
+          "unknown_or_dropout_bins": 239076,
+          "masked_anomaly_bins": 23099,
+          "direct_on_bins": 235839,
+          "direct_on_pct_of_direct": 92.04,
+          "direct_operating_cycles": 159,
+          "direct_mean_w": 35.21,
+          "direct_median_w": 34.19,
+          "direct_p95_w": 71.38,
+          "direct_max_w": 104.18,
+          "usable_with_inferred_off_mean_w": 35.21
+        },
+        "television": {
+          "on_threshold_w": 20.0,
+          "direct_valid_bins": 37536,
+          "direct_valid_pct_of_mains": 7.58,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_mains": 0.0,
+          "usable_with_inferred_off_bins": 37536,
+          "usable_with_inferred_off_pct_of_mains": 7.58,
+          "masked_skew_or_ec_bins": 0,
+          "unknown_or_dropout_bins": 457765,
+          "masked_anomaly_bins": 23099,
+          "direct_on_bins": 37536,
+          "direct_on_pct_of_direct": 100.0,
+          "direct_operating_cycles": 137,
+          "direct_mean_w": 73.88,
+          "direct_median_w": 74.13,
+          "direct_p95_w": 76.51,
+          "direct_max_w": 79.24,
+          "usable_with_inferred_off_mean_w": 73.88
+        },
+        "water_filter": {
+          "on_threshold_w": 10.0,
+          "direct_valid_bins": 77636,
+          "direct_valid_pct_of_mains": 15.67,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_mains": 0.0,
+          "usable_with_inferred_off_bins": 77636,
+          "usable_with_inferred_off_pct_of_mains": 15.67,
+          "masked_skew_or_ec_bins": 0,
+          "unknown_or_dropout_bins": 417665,
+          "masked_anomaly_bins": 23099,
+          "direct_on_bins": 866,
+          "direct_on_pct_of_direct": 1.12,
+          "direct_operating_cycles": 116,
+          "direct_mean_w": 0.87,
+          "direct_median_w": 0.36,
+          "direct_p95_w": 0.42,
+          "direct_max_w": 56.87,
+          "usable_with_inferred_off_mean_w": 0.87
+        },
+        "water_motor": {
+          "on_threshold_w": 50.0,
+          "direct_valid_bins": 282445,
+          "direct_valid_pct_of_mains": 57.02,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_mains": 0.0,
+          "usable_with_inferred_off_bins": 282445,
+          "usable_with_inferred_off_pct_of_mains": 57.02,
+          "masked_skew_or_ec_bins": 46,
+          "unknown_or_dropout_bins": 212810,
+          "masked_anomaly_bins": 23099,
+          "direct_on_bins": 1413,
+          "direct_on_pct_of_direct": 0.5,
+          "direct_operating_cycles": 32,
+          "direct_mean_w": 0.92,
+          "direct_median_w": 0.0,
+          "direct_p95_w": 0.0,
+          "direct_max_w": 896.0,
+          "usable_with_inferred_off_mean_w": 0.92
+        },
+        "total_ac": {
+          "on_threshold_w": 50.0,
+          "direct_valid_bins": 17457,
+          "direct_valid_pct_of_mains": 3.52,
+          "inferred_wall_off_bins": 260447,
+          "inferred_wall_off_pct_of_mains": 52.58,
+          "usable_with_inferred_off_bins": 277904,
+          "usable_with_inferred_off_pct_of_mains": 56.11,
+          "masked_skew_or_ec_bins": 10292,
+          "unknown_or_dropout_bins": 207105,
+          "masked_anomaly_bins": 23099,
+          "direct_on_bins": 17457,
+          "direct_on_pct_of_direct": 100.0,
+          "direct_operating_cycles": 36,
+          "direct_mean_w": 3151.76,
+          "direct_median_w": 3411.62,
+          "direct_p95_w": 3677.25,
+          "direct_max_w": 3901.44,
+          "usable_with_inferred_off_mean_w": 202.97
+        }
+      }
+    },
+    "val": {
+      "split": "val",
+      "start_ist": "2013-07-19 01:00:00",
+      "end_ist": "2013-07-26 23:59:54",
+      "start_ts": 1374175800,
+      "end_ts": 1374863394,
+      "total_grid_bins": 114600,
+      "duration_days": 7.96,
+      "mains_valid_bins": 113307,
+      "mains_missing_bins": 1293,
+      "mains_valid_pct": 98.87,
+      "mains_mean_w": 573.81,
+      "mains_median_w": 380.52,
+      "mains_p95_w": 2369.66,
+      "mains_max_w": 4681.5,
+      "targets": {
+        "fridge": {
+          "on_threshold_w": 20.0,
+          "direct_valid_bins": 106175,
+          "direct_valid_pct_of_mains": 93.71,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_mains": 0.0,
+          "usable_with_inferred_off_bins": 106175,
+          "usable_with_inferred_off_pct_of_mains": 93.71,
+          "masked_skew_or_ec_bins": 0,
+          "unknown_or_dropout_bins": 7132,
+          "masked_anomaly_bins": 1293,
+          "direct_on_bins": 62188,
+          "direct_on_pct_of_direct": 58.57,
+          "direct_operating_cycles": 79,
+          "direct_mean_w": 54.97,
+          "direct_median_w": 83.91,
+          "direct_p95_w": 111.05,
+          "direct_max_w": 267.87,
+          "usable_with_inferred_off_mean_w": 54.97
+        },
+        "ac_1": {
+          "on_threshold_w": 50.0,
+          "direct_valid_bins": 5600,
+          "direct_valid_pct_of_mains": 4.94,
+          "inferred_wall_off_bins": 63936,
+          "inferred_wall_off_pct_of_mains": 56.43,
+          "usable_with_inferred_off_bins": 69536,
+          "usable_with_inferred_off_pct_of_mains": 61.37,
+          "masked_skew_or_ec_bins": 963,
+          "unknown_or_dropout_bins": 42808,
+          "masked_anomaly_bins": 1293,
+          "direct_on_bins": 5600,
+          "direct_on_pct_of_direct": 100.0,
+          "direct_operating_cycles": 6,
+          "direct_mean_w": 1617.93,
+          "direct_median_w": 1664.49,
+          "direct_p95_w": 1848.28,
+          "direct_max_w": 1884.07,
+          "usable_with_inferred_off_mean_w": 130.3
+        },
+        "ac_2": {
+          "on_threshold_w": 50.0,
+          "direct_valid_bins": 4215,
+          "direct_valid_pct_of_mains": 3.72,
+          "inferred_wall_off_bins": 50785,
+          "inferred_wall_off_pct_of_mains": 44.82,
+          "usable_with_inferred_off_bins": 55000,
+          "usable_with_inferred_off_pct_of_mains": 48.54,
+          "masked_skew_or_ec_bins": 1791,
+          "unknown_or_dropout_bins": 56516,
+          "masked_anomaly_bins": 1293,
+          "direct_on_bins": 4215,
+          "direct_on_pct_of_direct": 100.0,
+          "direct_operating_cycles": 16,
+          "direct_mean_w": 1130.82,
+          "direct_median_w": 1581.3,
+          "direct_p95_w": 1760.66,
+          "direct_max_w": 1823.87,
+          "usable_with_inferred_off_mean_w": 86.66
+        },
+        "laptop": {
+          "on_threshold_w": 10.0,
+          "direct_valid_bins": 44136,
+          "direct_valid_pct_of_mains": 38.95,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_mains": 0.0,
+          "usable_with_inferred_off_bins": 44136,
+          "usable_with_inferred_off_pct_of_mains": 38.95,
+          "masked_skew_or_ec_bins": 0,
+          "unknown_or_dropout_bins": 69171,
+          "masked_anomaly_bins": 1293,
+          "direct_on_bins": 32303,
+          "direct_on_pct_of_direct": 73.19,
+          "direct_operating_cycles": 41,
+          "direct_mean_w": 27.16,
+          "direct_median_w": 23.68,
+          "direct_p95_w": 66.63,
+          "direct_max_w": 95.17,
+          "usable_with_inferred_off_mean_w": 27.16
+        },
+        "television": {
+          "on_threshold_w": 20.0,
+          "direct_valid_bins": 14979,
+          "direct_valid_pct_of_mains": 13.22,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_mains": 0.0,
+          "usable_with_inferred_off_bins": 14979,
+          "usable_with_inferred_off_pct_of_mains": 13.22,
+          "masked_skew_or_ec_bins": 0,
+          "unknown_or_dropout_bins": 98328,
+          "masked_anomaly_bins": 1293,
+          "direct_on_bins": 14979,
+          "direct_on_pct_of_direct": 100.0,
+          "direct_operating_cycles": 45,
+          "direct_mean_w": 73.3,
+          "direct_median_w": 73.48,
+          "direct_p95_w": 75.49,
+          "direct_max_w": 77.8,
+          "usable_with_inferred_off_mean_w": 73.3
+        },
+        "water_filter": {
+          "on_threshold_w": 10.0,
+          "direct_valid_bins": 101321,
+          "direct_valid_pct_of_mains": 89.42,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_mains": 0.0,
+          "usable_with_inferred_off_bins": 101321,
+          "usable_with_inferred_off_pct_of_mains": 89.42,
+          "masked_skew_or_ec_bins": 0,
+          "unknown_or_dropout_bins": 11986,
+          "masked_anomaly_bins": 1293,
+          "direct_on_bins": 906,
+          "direct_on_pct_of_direct": 0.89,
+          "direct_operating_cycles": 131,
+          "direct_mean_w": 0.76,
+          "direct_median_w": 0.36,
+          "direct_p95_w": 0.41,
+          "direct_max_w": 52.41,
+          "usable_with_inferred_off_mean_w": 0.76
+        },
+        "water_motor": {
+          "on_threshold_w": 50.0,
+          "direct_valid_bins": 0,
+          "direct_valid_pct_of_mains": 0.0,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_mains": 0.0,
+          "usable_with_inferred_off_bins": 0,
+          "usable_with_inferred_off_pct_of_mains": 0.0,
+          "masked_skew_or_ec_bins": 0,
+          "unknown_or_dropout_bins": 113307,
+          "masked_anomaly_bins": 1293,
+          "direct_on_bins": 0,
+          "direct_on_pct_of_direct": 0.0,
+          "direct_operating_cycles": 0,
+          "direct_mean_w": null,
+          "direct_median_w": null,
+          "direct_p95_w": null,
+          "direct_max_w": null,
+          "usable_with_inferred_off_mean_w": null
+        },
+        "total_ac": {
+          "on_threshold_w": 50.0,
+          "direct_valid_bins": 2479,
+          "direct_valid_pct_of_mains": 2.19,
+          "inferred_wall_off_bins": 49514,
+          "inferred_wall_off_pct_of_mains": 43.7,
+          "usable_with_inferred_off_bins": 51993,
+          "usable_with_inferred_off_pct_of_mains": 45.89,
+          "masked_skew_or_ec_bins": 2134,
+          "unknown_or_dropout_bins": 59180,
+          "masked_anomaly_bins": 1293,
+          "direct_on_bins": 2479,
+          "direct_on_pct_of_direct": 100.0,
+          "direct_operating_cycles": 6,
+          "direct_mean_w": 2767.32,
+          "direct_median_w": 3225.26,
+          "direct_p95_w": 3525.85,
+          "direct_max_w": 3617.35,
+          "usable_with_inferred_off_mean_w": 132.67
+        }
+      }
+    },
+    "test": {
+      "split": "test",
+      "start_ist": "2013-07-27 01:00:00",
+      "end_ist": "2013-08-05 21:03:18",
+      "start_ts": 1374867000,
+      "end_ts": 1375716798,
+      "total_grid_bins": 141634,
+      "duration_days": 9.84,
+      "mains_valid_bins": 137314,
+      "mains_missing_bins": 4320,
+      "mains_valid_pct": 96.95,
+      "mains_mean_w": 686.5,
+      "mains_median_w": 413.91,
+      "mains_p95_w": 2570.65,
+      "mains_max_w": 6228.52,
+      "targets": {
+        "fridge": {
+          "on_threshold_w": 20.0,
+          "direct_valid_bins": 131593,
+          "direct_valid_pct_of_mains": 95.83,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_mains": 0.0,
+          "usable_with_inferred_off_bins": 131593,
+          "usable_with_inferred_off_pct_of_mains": 95.83,
+          "masked_skew_or_ec_bins": 0,
+          "unknown_or_dropout_bins": 5721,
+          "masked_anomaly_bins": 4320,
+          "direct_on_bins": 107071,
+          "direct_on_pct_of_direct": 81.37,
+          "direct_operating_cycles": 53,
+          "direct_mean_w": 66.8,
+          "direct_median_w": 79.78,
+          "direct_p95_w": 93.21,
+          "direct_max_w": 223.58,
+          "usable_with_inferred_off_mean_w": 66.8
+        },
+        "ac_1": {
+          "on_threshold_w": 50.0,
+          "direct_valid_bins": 11660,
+          "direct_valid_pct_of_mains": 8.49,
+          "inferred_wall_off_bins": 121603,
+          "inferred_wall_off_pct_of_mains": 88.56,
+          "usable_with_inferred_off_bins": 133263,
+          "usable_with_inferred_off_pct_of_mains": 97.05,
+          "masked_skew_or_ec_bins": 50,
+          "unknown_or_dropout_bins": 4001,
+          "masked_anomaly_bins": 4320,
+          "direct_on_bins": 11660,
+          "direct_on_pct_of_direct": 100.0,
+          "direct_operating_cycles": 13,
+          "direct_mean_w": 1718.96,
+          "direct_median_w": 1762.15,
+          "direct_p95_w": 1861.2,
+          "direct_max_w": 1995.1,
+          "usable_with_inferred_off_mean_w": 150.4
+        },
+        "ac_2": {
+          "on_threshold_w": 50.0,
+          "direct_valid_bins": 10361,
+          "direct_valid_pct_of_mains": 7.55,
+          "inferred_wall_off_bins": 59346,
+          "inferred_wall_off_pct_of_mains": 43.22,
+          "usable_with_inferred_off_bins": 69707,
+          "usable_with_inferred_off_pct_of_mains": 50.76,
+          "masked_skew_or_ec_bins": 487,
+          "unknown_or_dropout_bins": 67120,
+          "masked_anomaly_bins": 4320,
+          "direct_on_bins": 10361,
+          "direct_on_pct_of_direct": 100.0,
+          "direct_operating_cycles": 37,
+          "direct_mean_w": 1106.92,
+          "direct_median_w": 1592.74,
+          "direct_p95_w": 1819.18,
+          "direct_max_w": 1936.07,
+          "usable_with_inferred_off_mean_w": 164.53
+        },
+        "laptop": {
+          "on_threshold_w": 10.0,
+          "direct_valid_bins": 67384,
+          "direct_valid_pct_of_mains": 49.07,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_mains": 0.0,
+          "usable_with_inferred_off_bins": 67384,
+          "usable_with_inferred_off_pct_of_mains": 49.07,
+          "masked_skew_or_ec_bins": 0,
+          "unknown_or_dropout_bins": 69930,
+          "masked_anomaly_bins": 4320,
+          "direct_on_bins": 56362,
+          "direct_on_pct_of_direct": 83.64,
+          "direct_operating_cycles": 57,
+          "direct_mean_w": 26.05,
+          "direct_median_w": 21.47,
+          "direct_p95_w": 63.66,
+          "direct_max_w": 90.02,
+          "usable_with_inferred_off_mean_w": 26.05
+        },
+        "television": {
+          "on_threshold_w": 20.0,
+          "direct_valid_bins": 18139,
+          "direct_valid_pct_of_mains": 13.21,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_mains": 0.0,
+          "usable_with_inferred_off_bins": 18139,
+          "usable_with_inferred_off_pct_of_mains": 13.21,
+          "masked_skew_or_ec_bins": 0,
+          "unknown_or_dropout_bins": 119175,
+          "masked_anomaly_bins": 4320,
+          "direct_on_bins": 18139,
+          "direct_on_pct_of_direct": 100.0,
+          "direct_operating_cycles": 47,
+          "direct_mean_w": 73.13,
+          "direct_median_w": 73.39,
+          "direct_p95_w": 75.3,
+          "direct_max_w": 77.76,
+          "usable_with_inferred_off_mean_w": 73.13
+        },
+        "water_filter": {
+          "on_threshold_w": 10.0,
+          "direct_valid_bins": 118054,
+          "direct_valid_pct_of_mains": 85.97,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_mains": 0.0,
+          "usable_with_inferred_off_bins": 118054,
+          "usable_with_inferred_off_pct_of_mains": 85.97,
+          "masked_skew_or_ec_bins": 0,
+          "unknown_or_dropout_bins": 19260,
+          "masked_anomaly_bins": 4320,
+          "direct_on_bins": 1117,
+          "direct_on_pct_of_direct": 0.95,
+          "direct_operating_cycles": 164,
+          "direct_mean_w": 0.77,
+          "direct_median_w": 0.36,
+          "direct_p95_w": 0.41,
+          "direct_max_w": 52.17,
+          "usable_with_inferred_off_mean_w": 0.77
+        },
+        "water_motor": {
+          "on_threshold_w": 50.0,
+          "direct_valid_bins": 0,
+          "direct_valid_pct_of_mains": 0.0,
+          "inferred_wall_off_bins": 0,
+          "inferred_wall_off_pct_of_mains": 0.0,
+          "usable_with_inferred_off_bins": 0,
+          "usable_with_inferred_off_pct_of_mains": 0.0,
+          "masked_skew_or_ec_bins": 0,
+          "unknown_or_dropout_bins": 137314,
+          "masked_anomaly_bins": 4320,
+          "direct_on_bins": 0,
+          "direct_on_pct_of_direct": 0.0,
+          "direct_operating_cycles": 0,
+          "direct_mean_w": null,
+          "direct_median_w": null,
+          "direct_p95_w": null,
+          "direct_max_w": null,
+          "usable_with_inferred_off_mean_w": null
+        },
+        "total_ac": {
+          "on_threshold_w": 50.0,
+          "direct_valid_bins": 6580,
+          "direct_valid_pct_of_mains": 4.79,
+          "inferred_wall_off_bins": 60708,
+          "inferred_wall_off_pct_of_mains": 44.21,
+          "usable_with_inferred_off_bins": 67288,
+          "usable_with_inferred_off_pct_of_mains": 49.0,
+          "masked_skew_or_ec_bins": 643,
+          "unknown_or_dropout_bins": 69383,
+          "masked_anomaly_bins": 4320,
+          "direct_on_bins": 6580,
+          "direct_on_pct_of_direct": 100.0,
+          "direct_operating_cycles": 25,
+          "direct_mean_w": 2862.79,
+          "direct_median_w": 3347.8,
+          "direct_p95_w": 3639.77,
+          "direct_max_w": 3766.73,
+          "usable_with_inferred_off_mean_w": 283.87
+        }
+      }
+    }
+  },
+  "scalers": {
+    "method": "zscore",
+    "eps": 1e-06,
+    "fitted_on_split": "train",
+    "train_start_ts": 1371061800,
+    "train_end_ts": 1374172194,
+    "mains": {
+      "method": "zscore",
+      "mean": 753.0409981619626,
+      "std": 910.7091043869219,
+      "min_val": 103.24153137207031,
+      "max_val": 8628.0703125,
+      "n_samples_fitted": 495301,
+      "eps": 1e-06
+    },
+    "targets_direct_only": {
+      "fridge": {
+        "method": "zscore",
+        "mean": 59.335435740840516,
+        "std": 46.93813528143277,
+        "min_val": 0.004999999888241291,
+        "max_val": 360.29449462890625,
+        "n_samples_fitted": 465524,
+        "eps": 1e-06
+      },
+      "ac_1": {
+        "method": "zscore",
+        "mean": 1717.872633990559,
+        "std": 257.826496674955,
+        "min_val": 277.5146789550781,
+        "max_val": 2059.2685546875,
+        "n_samples_fitted": 36755,
+        "eps": 1e-06
+      },
+      "ac_2": {
+        "method": "zscore",
+        "mean": 1303.82805244322,
+        "std": 673.7881517062283,
+        "min_val": 109.49566650390625,
+        "max_val": 2051.491943359375,
+        "n_samples_fitted": 48808,
+        "eps": 1e-06
+      },
+      "laptop": {
+        "method": "zscore",
+        "mean": 35.21050667317743,
+        "std": 16.362991043529373,
+        "min_val": 0.004500000271946192,
+        "max_val": 104.1760025024414,
+        "n_samples_fitted": 256225,
+        "eps": 1e-06
+      },
+      "television": {
+        "method": "zscore",
+        "mean": 73.87811257203013,
+        "std": 2.1439957266734373,
+        "min_val": 53.441497802734375,
+        "max_val": 79.23999786376953,
+        "n_samples_fitted": 37536,
+        "eps": 1e-06
+      },
+      "total_ac": {
+        "method": "zscore",
+        "mean": 3151.7607367612204,
+        "std": 620.9371169128469,
+        "min_val": 1319.7686767578125,
+        "max_val": 3901.439453125,
+        "n_samples_fitted": 17457,
+        "eps": 1e-06
+      },
+      "water_filter": {
+        "method": "zscore",
+        "mean": 0.8681017396057679,
+        "std": 4.824287833916723,
+        "min_val": 0.11800000071525574,
+        "max_val": 56.867164611816406,
+        "n_samples_fitted": 77636,
+        "eps": 1e-06
+      }
+    },
+    "targets_with_inferred_off": {
+      "fridge": {
+        "method": "zscore",
+        "mean": 59.335435740840516,
+        "std": 46.93813528143277,
+        "min_val": 0.004999999888241291,
+        "max_val": 360.29449462890625,
+        "n_samples_fitted": 465524,
+        "eps": 1e-06
+      },
+      "ac_1": {
+        "method": "zscore",
+        "mean": 141.57772410308826,
+        "std": 478.17017157828104,
+        "min_val": 0.0,
+        "max_val": 2059.2685546875,
+        "n_samples_fitted": 445977,
+        "eps": 1e-06
+      },
+      "ac_2": {
+        "method": "zscore",
+        "mean": 204.17819710804102,
+        "std": 543.7085513178424,
+        "min_val": 0.0,
+        "max_val": 2051.491943359375,
+        "n_samples_fitted": 311675,
+        "eps": 1e-06
+      },
+      "laptop": {
+        "method": "zscore",
+        "mean": 35.21050667317743,
+        "std": 16.362991043529373,
+        "min_val": 0.004500000271946192,
+        "max_val": 104.1760025024414,
+        "n_samples_fitted": 256225,
+        "eps": 1e-06
+      },
+      "television": {
+        "method": "zscore",
+        "mean": 73.87811257203013,
+        "std": 2.1439957266734373,
+        "min_val": 53.441497802734375,
+        "max_val": 79.23999786376953,
+        "n_samples_fitted": 37536,
+        "eps": 1e-06
+      },
+      "total_ac": {
+        "method": "zscore",
+        "mean": 202.9745861642945,
+        "std": 779.6678467277444,
+        "min_val": 0.0,
+        "max_val": 3901.439453125,
+        "n_samples_fitted": 277904,
+        "eps": 1e-06
+      },
+      "water_filter": {
+        "method": "zscore",
+        "mean": 0.8681017396057679,
+        "std": 4.824287833916723,
+        "min_val": 0.11800000071525574,
+        "max_val": 56.867164611816406,
+        "n_samples_fitted": 77636,
+        "eps": 1e-06
+      }
+    }
+  },
+  "processed_files": {
+    "train": {
+      "path": "data/processed/iawe_6s/train.npz",
+      "size_mb": 8.911,
+      "num_bins": 518400,
+      "targets_shape": [
+        518400,
+        7
+      ]
+    },
+    "val": {
+      "path": "data/processed/iawe_6s/val.npz",
+      "size_mb": 2.193,
+      "num_bins": 114600,
+      "targets_shape": [
+        114600,
+        7
+      ]
+    },
+    "test": {
+      "path": "data/processed/iawe_6s/test.npz",
+      "size_mb": 2.739,
+      "num_bins": 141634,
+      "targets_shape": [
+        141634,
+        7
+      ]
+    }
+  },
+  "windowing_audit": {
+    "primary_5": {
+      "direct_only": {
+        "s2p_midpoint_599": {
+          "train": {
+            "split": "train",
+            "window_config": "s2p_midpoint_599",
+            "window_length": 599,
+            "mode": "midpoint",
+            "target_offset": 299,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 428446,
+            "per_target_valid_labels": {
+              "fridge": 412115,
+              "ac_1": 31170,
+              "ac_2": 44328,
+              "laptop": 224734,
+              "television": 34439
+            },
+            "input_timestamp_bounds": [
+              1371064872,
+              1374172194
+            ],
+            "target_timestamp_bounds": [
+              1371066666,
+              1374170400
+            ],
+            "lazy_index_ram_mb": 3.269,
+            "avoided_dense_x_ram_mb": 979.0
+          },
+          "val": {
+            "split": "val",
+            "window_config": "s2p_midpoint_599",
+            "window_length": 599,
+            "mode": "midpoint",
+            "target_offset": 299,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 95383,
+            "per_target_valid_labels": {
+              "fridge": 91171,
+              "ac_1": 4837,
+              "ac_2": 3305,
+              "laptop": 37944,
+              "television": 13597
+            },
+            "input_timestamp_bounds": [
+              1374175800,
+              1374863394
+            ],
+            "target_timestamp_bounds": [
+              1374177594,
+              1374861600
+            ],
+            "lazy_index_ram_mb": 0.728,
+            "avoided_dense_x_ram_mb": 217.95
+          },
+          "test": {
+            "split": "test",
+            "window_config": "s2p_midpoint_599",
+            "window_length": 599,
+            "mode": "midpoint",
+            "target_offset": 299,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 123517,
+            "per_target_valid_labels": {
+              "fridge": 121530,
+              "ac_1": 11660,
+              "ac_2": 10281,
+              "laptop": 63762,
+              "television": 16541
+            },
+            "input_timestamp_bounds": [
+              1374867000,
+              1375716798
+            ],
+            "target_timestamp_bounds": [
+              1374868794,
+              1375715004
+            ],
+            "lazy_index_ram_mb": 0.942,
+            "avoided_dense_x_ram_mb": 282.24
+          }
+        },
+        "s2pe_causal_512": {
+          "train": {
+            "split": "train",
+            "window_config": "s2pe_causal_512",
+            "window_length": 512,
+            "mode": "endpoint",
+            "target_offset": 511,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 434308,
+            "per_target_valid_labels": {
+              "fridge": 418047,
+              "ac_1": 30722,
+              "ac_2": 43632,
+              "laptop": 228341,
+              "television": 34487
+            },
+            "input_timestamp_bounds": [
+              1371064872,
+              1374172194
+            ],
+            "target_timestamp_bounds": [
+              1371067938,
+              1374172194
+            ],
+            "lazy_index_ram_mb": 3.314,
+            "avoided_dense_x_ram_mb": 848.26
+          },
+          "val": {
+            "split": "val",
+            "window_config": "s2pe_causal_512",
+            "window_length": 512,
+            "mode": "endpoint",
+            "target_offset": 511,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 97382,
+            "per_target_valid_labels": {
+              "fridge": 93165,
+              "ac_1": 5002,
+              "ac_2": 3604,
+              "laptop": 39370,
+              "television": 13740
+            },
+            "input_timestamp_bounds": [
+              1374175800,
+              1374863394
+            ],
+            "target_timestamp_bounds": [
+              1374178866,
+              1374863394
+            ],
+            "lazy_index_ram_mb": 0.743,
+            "avoided_dense_x_ram_mb": 190.2
+          },
+          "test": {
+            "split": "test",
+            "window_config": "s2pe_causal_512",
+            "window_length": 512,
+            "mode": "endpoint",
+            "target_offset": 511,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 124556,
+            "per_target_valid_labels": {
+              "fridge": 122729,
+              "ac_1": 11269,
+              "ac_2": 10301,
+              "laptop": 64516,
+              "television": 17246
+            },
+            "input_timestamp_bounds": [
+              1374867000,
+              1375716798
+            ],
+            "target_timestamp_bounds": [
+              1374870066,
+              1375716798
+            ],
+            "lazy_index_ram_mb": 0.95,
+            "avoided_dense_x_ram_mb": 243.27
+          }
+        },
+        "ablation_causal_256": {
+          "train": {
+            "split": "train",
+            "window_config": "ablation_causal_256",
+            "window_length": 256,
+            "mode": "endpoint",
+            "target_offset": 255,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 455424,
+            "per_target_valid_labels": {
+              "fridge": 438013,
+              "ac_1": 33367,
+              "ac_2": 46079,
+              "laptop": 240521,
+              "television": 36105
+            },
+            "input_timestamp_bounds": [
+              1371061800,
+              1374172194
+            ],
+            "target_timestamp_bounds": [
+              1371063330,
+              1374172194
+            ],
+            "lazy_index_ram_mb": 3.475,
+            "avoided_dense_x_ram_mb": 444.75
+          },
+          "val": {
+            "split": "val",
+            "window_config": "ablation_causal_256",
+            "window_length": 256,
+            "mode": "endpoint",
+            "target_offset": 255,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 103475,
+            "per_target_valid_labels": {
+              "fridge": 99188,
+              "ac_1": 5108,
+              "ac_2": 3721,
+              "laptop": 41665,
+              "television": 14366
+            },
+            "input_timestamp_bounds": [
+              1374175800,
+              1374863394
+            ],
+            "target_timestamp_bounds": [
+              1374177330,
+              1374863394
+            ],
+            "lazy_index_ram_mb": 0.789,
+            "avoided_dense_x_ram_mb": 101.05
+          },
+          "test": {
+            "split": "test",
+            "window_config": "ablation_causal_256",
+            "window_length": 256,
+            "mode": "endpoint",
+            "target_offset": 255,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 128887,
+            "per_target_valid_labels": {
+              "fridge": 126799,
+              "ac_1": 11660,
+              "ac_2": 10361,
+              "laptop": 65787,
+              "television": 17526
+            },
+            "input_timestamp_bounds": [
+              1374867000,
+              1375716798
+            ],
+            "target_timestamp_bounds": [
+              1374868530,
+              1375716798
+            ],
+            "lazy_index_ram_mb": 0.983,
+            "avoided_dense_x_ram_mb": 125.87
+          }
+        },
+        "ablation_causal_1024": {
+          "train": {
+            "split": "train",
+            "window_config": "ablation_causal_1024",
+            "window_length": 1024,
+            "mode": "endpoint",
+            "target_offset": 1023,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 400215,
+            "per_target_valid_labels": {
+              "fridge": 385846,
+              "ac_1": 26633,
+              "ac_2": 39115,
+              "laptop": 205896,
+              "television": 31394
+            },
+            "input_timestamp_bounds": [
+              1371064872,
+              1374172194
+            ],
+            "target_timestamp_bounds": [
+              1371071010,
+              1374172194
+            ],
+            "lazy_index_ram_mb": 3.053,
+            "avoided_dense_x_ram_mb": 1563.34
+          },
+          "val": {
+            "split": "val",
+            "window_config": "ablation_causal_1024",
+            "window_length": 1024,
+            "mode": "endpoint",
+            "target_offset": 1023,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 87363,
+            "per_target_valid_labels": {
+              "fridge": 83370,
+              "ac_1": 5002,
+              "ac_2": 3604,
+              "laptop": 35135,
+              "television": 12159
+            },
+            "input_timestamp_bounds": [
+              1374175800,
+              1374863394
+            ],
+            "target_timestamp_bounds": [
+              1374181938,
+              1374863394
+            ],
+            "lazy_index_ram_mb": 0.667,
+            "avoided_dense_x_ram_mb": 341.26
+          },
+          "test": {
+            "split": "test",
+            "window_config": "ablation_causal_1024",
+            "window_length": 1024,
+            "mode": "endpoint",
+            "target_offset": 1023,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 117393,
+            "per_target_valid_labels": {
+              "fridge": 115790,
+              "ac_1": 10629,
+              "ac_2": 9656,
+              "laptop": 61553,
+              "television": 16638
+            },
+            "input_timestamp_bounds": [
+              1374867000,
+              1375716798
+            ],
+            "target_timestamp_bounds": [
+              1374873138,
+              1375716798
+            ],
+            "lazy_index_ram_mb": 0.896,
+            "avoided_dense_x_ram_mb": 458.57
+          }
+        }
+      },
+      "with_inferred_off": {
+        "s2p_midpoint_599": {
+          "train": {
+            "split": "train",
+            "window_config": "s2p_midpoint_599",
+            "window_length": 599,
+            "mode": "midpoint",
+            "target_offset": 299,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 437190,
+            "per_target_valid_labels": {
+              "fridge": 412115,
+              "ac_1": 393062,
+              "ac_2": 280005,
+              "laptop": 224734,
+              "television": 34439
+            },
+            "input_timestamp_bounds": [
+              1371064872,
+              1374172194
+            ],
+            "target_timestamp_bounds": [
+              1371066666,
+              1374170400
+            ],
+            "lazy_index_ram_mb": 3.335,
+            "avoided_dense_x_ram_mb": 998.98
+          },
+          "val": {
+            "split": "val",
+            "window_config": "s2p_midpoint_599",
+            "window_length": 599,
+            "mode": "midpoint",
+            "target_offset": 299,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 96526,
+            "per_target_valid_labels": {
+              "fridge": 91171,
+              "ac_1": 57759,
+              "ac_2": 43963,
+              "laptop": 37944,
+              "television": 13597
+            },
+            "input_timestamp_bounds": [
+              1374175800,
+              1374863394
+            ],
+            "target_timestamp_bounds": [
+              1374177594,
+              1374861600
+            ],
+            "lazy_index_ram_mb": 0.736,
+            "avoided_dense_x_ram_mb": 220.56
+          },
+          "test": {
+            "split": "test",
+            "window_config": "s2p_midpoint_599",
+            "window_length": 599,
+            "mode": "midpoint",
+            "target_offset": 299,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 126244,
+            "per_target_valid_labels": {
+              "fridge": 121530,
+              "ac_1": 122718,
+              "ac_2": 63525,
+              "laptop": 63762,
+              "television": 16541
+            },
+            "input_timestamp_bounds": [
+              1374867000,
+              1375716798
+            ],
+            "target_timestamp_bounds": [
+              1374868794,
+              1375715004
+            ],
+            "lazy_index_ram_mb": 0.963,
+            "avoided_dense_x_ram_mb": 288.47
+          }
+        },
+        "s2pe_causal_512": {
+          "train": {
+            "split": "train",
+            "window_config": "s2pe_causal_512",
+            "window_length": 512,
+            "mode": "endpoint",
+            "target_offset": 511,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 443825,
+            "per_target_valid_labels": {
+              "fridge": 418047,
+              "ac_1": 399727,
+              "ac_2": 283007,
+              "laptop": 228341,
+              "television": 34487
+            },
+            "input_timestamp_bounds": [
+              1371064872,
+              1374172194
+            ],
+            "target_timestamp_bounds": [
+              1371067938,
+              1374172194
+            ],
+            "lazy_index_ram_mb": 3.386,
+            "avoided_dense_x_ram_mb": 866.85
+          },
+          "val": {
+            "split": "val",
+            "window_config": "s2pe_causal_512",
+            "window_length": 512,
+            "mode": "endpoint",
+            "target_offset": 511,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 98543,
+            "per_target_valid_labels": {
+              "fridge": 93165,
+              "ac_1": 58806,
+              "ac_2": 44797,
+              "laptop": 39370,
+              "television": 13740
+            },
+            "input_timestamp_bounds": [
+              1374175800,
+              1374863394
+            ],
+            "target_timestamp_bounds": [
+              1374178866,
+              1374863394
+            ],
+            "lazy_index_ram_mb": 0.752,
+            "avoided_dense_x_ram_mb": 192.47
+          },
+          "test": {
+            "split": "test",
+            "window_config": "s2pe_causal_512",
+            "window_length": 512,
+            "mode": "endpoint",
+            "target_offset": 511,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 127628,
+            "per_target_valid_labels": {
+              "fridge": 122729,
+              "ac_1": 123938,
+              "ac_2": 64210,
+              "laptop": 64516,
+              "television": 17246
+            },
+            "input_timestamp_bounds": [
+              1374867000,
+              1375716798
+            ],
+            "target_timestamp_bounds": [
+              1374870066,
+              1375716798
+            ],
+            "lazy_index_ram_mb": 0.974,
+            "avoided_dense_x_ram_mb": 249.27
+          }
+        },
+        "ablation_causal_256": {
+          "train": {
+            "split": "train",
+            "window_config": "ablation_causal_256",
+            "window_length": 256,
+            "mode": "endpoint",
+            "target_offset": 255,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 465279,
+            "per_target_valid_labels": {
+              "fridge": 438013,
+              "ac_1": 419089,
+              "ac_2": 295784,
+              "laptop": 240521,
+              "television": 36105
+            },
+            "input_timestamp_bounds": [
+              1371061800,
+              1374172194
+            ],
+            "target_timestamp_bounds": [
+              1371063330,
+              1374172194
+            ],
+            "lazy_index_ram_mb": 3.55,
+            "avoided_dense_x_ram_mb": 454.37
+          },
+          "val": {
+            "split": "val",
+            "window_config": "ablation_causal_256",
+            "window_length": 256,
+            "mode": "endpoint",
+            "target_offset": 255,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 104676,
+            "per_target_valid_labels": {
+              "fridge": 99188,
+              "ac_1": 63683,
+              "ac_2": 49429,
+              "laptop": 41665,
+              "television": 14366
+            },
+            "input_timestamp_bounds": [
+              1374175800,
+              1374863394
+            ],
+            "target_timestamp_bounds": [
+              1374177330,
+              1374863394
+            ],
+            "lazy_index_ram_mb": 0.799,
+            "avoided_dense_x_ram_mb": 102.22
+          },
+          "test": {
+            "split": "test",
+            "window_config": "ablation_causal_256",
+            "window_length": 256,
+            "mode": "endpoint",
+            "target_offset": 255,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 132023,
+            "per_target_valid_labels": {
+              "fridge": 126799,
+              "ac_1": 128308,
+              "ac_2": 66726,
+              "laptop": 65787,
+              "television": 17526
+            },
+            "input_timestamp_bounds": [
+              1374867000,
+              1375716798
+            ],
+            "target_timestamp_bounds": [
+              1374868530,
+              1375716798
+            ],
+            "lazy_index_ram_mb": 1.007,
+            "avoided_dense_x_ram_mb": 128.93
+          }
+        },
+        "ablation_causal_1024": {
+          "train": {
+            "split": "train",
+            "window_config": "ablation_causal_1024",
+            "window_length": 1024,
+            "mode": "endpoint",
+            "target_offset": 1023,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 409395,
+            "per_target_valid_labels": {
+              "fridge": 385846,
+              "ac_1": 368704,
+              "ac_2": 260290,
+              "laptop": 205896,
+              "television": 31394
+            },
+            "input_timestamp_bounds": [
+              1371064872,
+              1374172194
+            ],
+            "target_timestamp_bounds": [
+              1371071010,
+              1374172194
+            ],
+            "lazy_index_ram_mb": 3.123,
+            "avoided_dense_x_ram_mb": 1599.2
+          },
+          "val": {
+            "split": "val",
+            "window_config": "ablation_causal_1024",
+            "window_length": 1024,
+            "mode": "endpoint",
+            "target_offset": 1023,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 88480,
+            "per_target_valid_labels": {
+              "fridge": 83370,
+              "ac_1": 51121,
+              "ac_2": 37624,
+              "laptop": 35135,
+              "television": 12159
+            },
+            "input_timestamp_bounds": [
+              1374175800,
+              1374863394
+            ],
+            "target_timestamp_bounds": [
+              1374181938,
+              1374863394
+            ],
+            "lazy_index_ram_mb": 0.675,
+            "avoided_dense_x_ram_mb": 345.62
+          },
+          "test": {
+            "split": "test",
+            "window_config": "ablation_causal_1024",
+            "window_length": 1024,
+            "mode": "endpoint",
+            "target_offset": 1023,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 119810,
+            "per_target_valid_labels": {
+              "fridge": 115790,
+              "ac_1": 116211,
+              "ac_2": 59038,
+              "laptop": 61553,
+              "television": 16638
+            },
+            "input_timestamp_bounds": [
+              1374867000,
+              1375716798
+            ],
+            "target_timestamp_bounds": [
+              1374873138,
+              1375716798
+            ],
+            "lazy_index_ram_mb": 0.914,
+            "avoided_dense_x_ram_mb": 468.01
+          }
+        }
+      }
+    },
+    "combined_ac_4": {
+      "direct_only": {
+        "s2p_midpoint_599": {
+          "train": {
+            "split": "train",
+            "window_config": "s2p_midpoint_599",
+            "window_length": 599,
+            "mode": "midpoint",
+            "target_offset": 299,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 427592,
+            "per_target_valid_labels": {
+              "fridge": 412115,
+              "total_ac": 15017,
+              "laptop": 224734,
+              "television": 34439
+            },
+            "input_timestamp_bounds": [
+              1371064872,
+              1374172194
+            ],
+            "target_timestamp_bounds": [
+              1371066666,
+              1374170400
+            ],
+            "lazy_index_ram_mb": 3.262,
+            "avoided_dense_x_ram_mb": 977.05
+          },
+          "val": {
+            "split": "val",
+            "window_config": "s2p_midpoint_599",
+            "window_length": 599,
+            "mode": "midpoint",
+            "target_offset": 299,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 95213,
+            "per_target_valid_labels": {
+              "fridge": 91171,
+              "total_ac": 1789,
+              "laptop": 37944,
+              "television": 13597
+            },
+            "input_timestamp_bounds": [
+              1374175800,
+              1374863394
+            ],
+            "target_timestamp_bounds": [
+              1374177594,
+              1374861600
+            ],
+            "lazy_index_ram_mb": 0.726,
+            "avoided_dense_x_ram_mb": 217.56
+          },
+          "test": {
+            "split": "test",
+            "window_config": "s2p_midpoint_599",
+            "window_length": 599,
+            "mode": "midpoint",
+            "target_offset": 299,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 123502,
+            "per_target_valid_labels": {
+              "fridge": 121530,
+              "total_ac": 6580,
+              "laptop": 63762,
+              "television": 16541
+            },
+            "input_timestamp_bounds": [
+              1374867000,
+              1375716798
+            ],
+            "target_timestamp_bounds": [
+              1374868794,
+              1375715004
+            ],
+            "lazy_index_ram_mb": 0.942,
+            "avoided_dense_x_ram_mb": 282.2
+          }
+        },
+        "s2pe_causal_512": {
+          "train": {
+            "split": "train",
+            "window_config": "s2pe_causal_512",
+            "window_length": 512,
+            "mode": "endpoint",
+            "target_offset": 511,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 433508,
+            "per_target_valid_labels": {
+              "fridge": 418047,
+              "total_ac": 14717,
+              "laptop": 228341,
+              "television": 34487
+            },
+            "input_timestamp_bounds": [
+              1371064872,
+              1374172194
+            ],
+            "target_timestamp_bounds": [
+              1371067938,
+              1374172194
+            ],
+            "lazy_index_ram_mb": 3.307,
+            "avoided_dense_x_ram_mb": 846.7
+          },
+          "val": {
+            "split": "val",
+            "window_config": "s2pe_causal_512",
+            "window_length": 512,
+            "mode": "endpoint",
+            "target_offset": 511,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 97212,
+            "per_target_valid_labels": {
+              "fridge": 93165,
+              "total_ac": 1952,
+              "laptop": 39370,
+              "television": 13740
+            },
+            "input_timestamp_bounds": [
+              1374175800,
+              1374863394
+            ],
+            "target_timestamp_bounds": [
+              1374178866,
+              1374863394
+            ],
+            "lazy_index_ram_mb": 0.742,
+            "avoided_dense_x_ram_mb": 189.87
+          },
+          "test": {
+            "split": "test",
+            "window_config": "s2pe_causal_512",
+            "window_length": 512,
+            "mode": "endpoint",
+            "target_offset": 511,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 124541,
+            "per_target_valid_labels": {
+              "fridge": 122729,
+              "total_ac": 6520,
+              "laptop": 64516,
+              "television": 17246
+            },
+            "input_timestamp_bounds": [
+              1374867000,
+              1375716798
+            ],
+            "target_timestamp_bounds": [
+              1374870066,
+              1375716798
+            ],
+            "lazy_index_ram_mb": 0.95,
+            "avoided_dense_x_ram_mb": 243.24
+          }
+        },
+        "ablation_causal_256": {
+          "train": {
+            "split": "train",
+            "window_config": "ablation_causal_256",
+            "window_length": 256,
+            "mode": "endpoint",
+            "target_offset": 255,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 454544,
+            "per_target_valid_labels": {
+              "fridge": 438013,
+              "total_ac": 16144,
+              "laptop": 240521,
+              "television": 36105
+            },
+            "input_timestamp_bounds": [
+              1371061800,
+              1374172194
+            ],
+            "target_timestamp_bounds": [
+              1371063330,
+              1374172194
+            ],
+            "lazy_index_ram_mb": 3.468,
+            "avoided_dense_x_ram_mb": 443.89
+          },
+          "val": {
+            "split": "val",
+            "window_config": "ablation_causal_256",
+            "window_length": 256,
+            "mode": "endpoint",
+            "target_offset": 255,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 103305,
+            "per_target_valid_labels": {
+              "fridge": 99188,
+              "total_ac": 2058,
+              "laptop": 41665,
+              "television": 14366
+            },
+            "input_timestamp_bounds": [
+              1374175800,
+              1374863394
+            ],
+            "target_timestamp_bounds": [
+              1374177330,
+              1374863394
+            ],
+            "lazy_index_ram_mb": 0.788,
+            "avoided_dense_x_ram_mb": 100.88
+          },
+          "test": {
+            "split": "test",
+            "window_config": "ablation_causal_256",
+            "window_length": 256,
+            "mode": "endpoint",
+            "target_offset": 255,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 128872,
+            "per_target_valid_labels": {
+              "fridge": 126799,
+              "total_ac": 6580,
+              "laptop": 65787,
+              "television": 17526
+            },
+            "input_timestamp_bounds": [
+              1374867000,
+              1375716798
+            ],
+            "target_timestamp_bounds": [
+              1374868530,
+              1375716798
+            ],
+            "lazy_index_ram_mb": 0.983,
+            "avoided_dense_x_ram_mb": 125.85
+          }
+        },
+        "ablation_causal_1024": {
+          "train": {
+            "split": "train",
+            "window_config": "ablation_causal_1024",
+            "window_length": 1024,
+            "mode": "endpoint",
+            "target_offset": 1023,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 399475,
+            "per_target_valid_labels": {
+              "fridge": 385846,
+              "total_ac": 11429,
+              "laptop": 205896,
+              "television": 31394
+            },
+            "input_timestamp_bounds": [
+              1371064872,
+              1374172194
+            ],
+            "target_timestamp_bounds": [
+              1371071010,
+              1374172194
+            ],
+            "lazy_index_ram_mb": 3.048,
+            "avoided_dense_x_ram_mb": 1560.45
+          },
+          "val": {
+            "split": "val",
+            "window_config": "ablation_causal_1024",
+            "window_length": 1024,
+            "mode": "endpoint",
+            "target_offset": 1023,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 87193,
+            "per_target_valid_labels": {
+              "fridge": 83370,
+              "total_ac": 1952,
+              "laptop": 35135,
+              "television": 12159
+            },
+            "input_timestamp_bounds": [
+              1374175800,
+              1374863394
+            ],
+            "target_timestamp_bounds": [
+              1374181938,
+              1374863394
+            ],
+            "lazy_index_ram_mb": 0.665,
+            "avoided_dense_x_ram_mb": 340.6
+          },
+          "test": {
+            "split": "test",
+            "window_config": "ablation_causal_1024",
+            "window_length": 1024,
+            "mode": "endpoint",
+            "target_offset": 1023,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 117378,
+            "per_target_valid_labels": {
+              "fridge": 115790,
+              "total_ac": 5923,
+              "laptop": 61553,
+              "television": 16638
+            },
+            "input_timestamp_bounds": [
+              1374867000,
+              1375716798
+            ],
+            "target_timestamp_bounds": [
+              1374873138,
+              1375716798
+            ],
+            "lazy_index_ram_mb": 0.896,
+            "avoided_dense_x_ram_mb": 458.51
+          }
+        }
+      },
+      "with_inferred_off": {
+        "s2p_midpoint_599": {
+          "train": {
+            "split": "train",
+            "window_config": "s2p_midpoint_599",
+            "window_length": 599,
+            "mode": "midpoint",
+            "target_offset": 299,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 432825,
+            "per_target_valid_labels": {
+              "fridge": 412115,
+              "total_ac": 248912,
+              "laptop": 224734,
+              "television": 34439
+            },
+            "input_timestamp_bounds": [
+              1371064872,
+              1374172194
+            ],
+            "target_timestamp_bounds": [
+              1371066666,
+              1374170400
+            ],
+            "lazy_index_ram_mb": 3.302,
+            "avoided_dense_x_ram_mb": 989.01
+          },
+          "val": {
+            "split": "val",
+            "window_config": "s2p_midpoint_599",
+            "window_length": 599,
+            "mode": "midpoint",
+            "target_offset": 299,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 95758,
+            "per_target_valid_labels": {
+              "fridge": 91171,
+              "total_ac": 41150,
+              "laptop": 37944,
+              "television": 13597
+            },
+            "input_timestamp_bounds": [
+              1374175800,
+              1374863394
+            ],
+            "target_timestamp_bounds": [
+              1374177594,
+              1374861600
+            ],
+            "lazy_index_ram_mb": 0.731,
+            "avoided_dense_x_ram_mb": 218.81
+          },
+          "test": {
+            "split": "test",
+            "window_config": "s2p_midpoint_599",
+            "window_length": 599,
+            "mode": "midpoint",
+            "target_offset": 299,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 124927,
+            "per_target_valid_labels": {
+              "fridge": 121530,
+              "total_ac": 61109,
+              "laptop": 63762,
+              "television": 16541
+            },
+            "input_timestamp_bounds": [
+              1374867000,
+              1375716798
+            ],
+            "target_timestamp_bounds": [
+              1374868794,
+              1375715004
+            ],
+            "lazy_index_ram_mb": 0.953,
+            "avoided_dense_x_ram_mb": 285.46
+          }
+        },
+        "s2pe_causal_512": {
+          "train": {
+            "split": "train",
+            "window_config": "s2pe_causal_512",
+            "window_length": 512,
+            "mode": "endpoint",
+            "target_offset": 511,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 439172,
+            "per_target_valid_labels": {
+              "fridge": 418047,
+              "total_ac": 252368,
+              "laptop": 228341,
+              "television": 34487
+            },
+            "input_timestamp_bounds": [
+              1371064872,
+              1374172194
+            ],
+            "target_timestamp_bounds": [
+              1371067938,
+              1374172194
+            ],
+            "lazy_index_ram_mb": 3.351,
+            "avoided_dense_x_ram_mb": 857.76
+          },
+          "val": {
+            "split": "val",
+            "window_config": "s2pe_causal_512",
+            "window_length": 512,
+            "mode": "endpoint",
+            "target_offset": 511,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 97741,
+            "per_target_valid_labels": {
+              "fridge": 93165,
+              "total_ac": 41848,
+              "laptop": 39370,
+              "television": 13740
+            },
+            "input_timestamp_bounds": [
+              1374175800,
+              1374863394
+            ],
+            "target_timestamp_bounds": [
+              1374178866,
+              1374863394
+            ],
+            "lazy_index_ram_mb": 0.746,
+            "avoided_dense_x_ram_mb": 190.9
+          },
+          "test": {
+            "split": "test",
+            "window_config": "s2pe_causal_512",
+            "window_length": 512,
+            "mode": "endpoint",
+            "target_offset": 511,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 125921,
+            "per_target_valid_labels": {
+              "fridge": 122729,
+              "total_ac": 61798,
+              "laptop": 64516,
+              "television": 17246
+            },
+            "input_timestamp_bounds": [
+              1374867000,
+              1375716798
+            ],
+            "target_timestamp_bounds": [
+              1374870066,
+              1375716798
+            ],
+            "lazy_index_ram_mb": 0.961,
+            "avoided_dense_x_ram_mb": 245.94
+          }
+        },
+        "ablation_causal_256": {
+          "train": {
+            "split": "train",
+            "window_config": "ablation_causal_256",
+            "window_length": 256,
+            "mode": "endpoint",
+            "target_offset": 255,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 460381,
+            "per_target_valid_labels": {
+              "fridge": 438013,
+              "total_ac": 263853,
+              "laptop": 240521,
+              "television": 36105
+            },
+            "input_timestamp_bounds": [
+              1371061800,
+              1374172194
+            ],
+            "target_timestamp_bounds": [
+              1371063330,
+              1374172194
+            ],
+            "lazy_index_ram_mb": 3.512,
+            "avoided_dense_x_ram_mb": 449.59
+          },
+          "val": {
+            "split": "val",
+            "window_config": "ablation_causal_256",
+            "window_length": 256,
+            "mode": "endpoint",
+            "target_offset": 255,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 103874,
+            "per_target_valid_labels": {
+              "fridge": 99188,
+              "total_ac": 46469,
+              "laptop": 41665,
+              "television": 14366
+            },
+            "input_timestamp_bounds": [
+              1374175800,
+              1374863394
+            ],
+            "target_timestamp_bounds": [
+              1374177330,
+              1374863394
+            ],
+            "lazy_index_ram_mb": 0.792,
+            "avoided_dense_x_ram_mb": 101.44
+          },
+          "test": {
+            "split": "test",
+            "window_config": "ablation_causal_256",
+            "window_length": 256,
+            "mode": "endpoint",
+            "target_offset": 255,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 130310,
+            "per_target_valid_labels": {
+              "fridge": 126799,
+              "total_ac": 64307,
+              "laptop": 65787,
+              "television": 17526
+            },
+            "input_timestamp_bounds": [
+              1374867000,
+              1375716798
+            ],
+            "target_timestamp_bounds": [
+              1374868530,
+              1375716798
+            ],
+            "lazy_index_ram_mb": 0.994,
+            "avoided_dense_x_ram_mb": 127.26
+          }
+        },
+        "ablation_causal_1024": {
+          "train": {
+            "split": "train",
+            "window_config": "ablation_causal_1024",
+            "window_length": 1024,
+            "mode": "endpoint",
+            "target_offset": 1023,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 404921,
+            "per_target_valid_labels": {
+              "fridge": 385846,
+              "total_ac": 231830,
+              "laptop": 205896,
+              "television": 31394
+            },
+            "input_timestamp_bounds": [
+              1371064872,
+              1374172194
+            ],
+            "target_timestamp_bounds": [
+              1371071010,
+              1374172194
+            ],
+            "lazy_index_ram_mb": 3.089,
+            "avoided_dense_x_ram_mb": 1581.72
+          },
+          "val": {
+            "split": "val",
+            "window_config": "ablation_causal_1024",
+            "window_length": 1024,
+            "mode": "endpoint",
+            "target_offset": 1023,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 87678,
+            "per_target_valid_labels": {
+              "fridge": 83370,
+              "total_ac": 34675,
+              "laptop": 35135,
+              "television": 12159
+            },
+            "input_timestamp_bounds": [
+              1374175800,
+              1374863394
+            ],
+            "target_timestamp_bounds": [
+              1374181938,
+              1374863394
+            ],
+            "lazy_index_ram_mb": 0.669,
+            "avoided_dense_x_ram_mb": 342.49
+          },
+          "test": {
+            "split": "test",
+            "window_config": "ablation_causal_1024",
+            "window_length": 1024,
+            "mode": "endpoint",
+            "target_offset": 1023,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 118109,
+            "per_target_valid_labels": {
+              "fridge": 115790,
+              "total_ac": 56674,
+              "laptop": 61553,
+              "television": 16638
+            },
+            "input_timestamp_bounds": [
+              1374867000,
+              1375716798
+            ],
+            "target_timestamp_bounds": [
+              1374873138,
+              1375716798
+            ],
+            "lazy_index_ram_mb": 0.901,
+            "avoided_dense_x_ram_mb": 461.36
+          }
+        }
+      }
+    },
+    "primary_plus_experimental": {
+      "direct_only": {
+        "s2p_midpoint_599": {
+          "train": {
+            "split": "train",
+            "window_config": "s2p_midpoint_599",
+            "window_length": 599,
+            "mode": "midpoint",
+            "target_offset": 299,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 429698,
+            "per_target_valid_labels": {
+              "fridge": 412115,
+              "ac_1": 31170,
+              "ac_2": 44328,
+              "laptop": 224734,
+              "television": 34439,
+              "water_filter": 67541
+            },
+            "input_timestamp_bounds": [
+              1371064872,
+              1374172194
+            ],
+            "target_timestamp_bounds": [
+              1371066666,
+              1374170400
+            ],
+            "lazy_index_ram_mb": 3.278,
+            "avoided_dense_x_ram_mb": 981.86
+          },
+          "val": {
+            "split": "val",
+            "window_config": "s2p_midpoint_599",
+            "window_length": 599,
+            "mode": "midpoint",
+            "target_offset": 299,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 97486,
+            "per_target_valid_labels": {
+              "fridge": 91171,
+              "ac_1": 4837,
+              "ac_2": 3305,
+              "laptop": 37944,
+              "television": 13597,
+              "water_filter": 87647
+            },
+            "input_timestamp_bounds": [
+              1374175800,
+              1374863394
+            ],
+            "target_timestamp_bounds": [
+              1374177594,
+              1374861600
+            ],
+            "lazy_index_ram_mb": 0.744,
+            "avoided_dense_x_ram_mb": 222.76
+          },
+          "test": {
+            "split": "test",
+            "window_config": "s2p_midpoint_599",
+            "window_length": 599,
+            "mode": "midpoint",
+            "target_offset": 299,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 124780,
+            "per_target_valid_labels": {
+              "fridge": 121530,
+              "ac_1": 11660,
+              "ac_2": 10281,
+              "laptop": 63762,
+              "television": 16541,
+              "water_filter": 108734
+            },
+            "input_timestamp_bounds": [
+              1374867000,
+              1375716798
+            ],
+            "target_timestamp_bounds": [
+              1374868794,
+              1375715004
+            ],
+            "lazy_index_ram_mb": 0.952,
+            "avoided_dense_x_ram_mb": 285.12
+          }
+        },
+        "s2pe_causal_512": {
+          "train": {
+            "split": "train",
+            "window_config": "s2pe_causal_512",
+            "window_length": 512,
+            "mode": "endpoint",
+            "target_offset": 511,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 435560,
+            "per_target_valid_labels": {
+              "fridge": 418047,
+              "ac_1": 30722,
+              "ac_2": 43632,
+              "laptop": 228341,
+              "television": 34487,
+              "water_filter": 68746
+            },
+            "input_timestamp_bounds": [
+              1371064872,
+              1374172194
+            ],
+            "target_timestamp_bounds": [
+              1371067938,
+              1374172194
+            ],
+            "lazy_index_ram_mb": 3.323,
+            "avoided_dense_x_ram_mb": 850.7
+          },
+          "val": {
+            "split": "val",
+            "window_config": "s2pe_causal_512",
+            "window_length": 512,
+            "mode": "endpoint",
+            "target_offset": 511,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 99472,
+            "per_target_valid_labels": {
+              "fridge": 93165,
+              "ac_1": 5002,
+              "ac_2": 3604,
+              "laptop": 39370,
+              "television": 13740,
+              "water_filter": 89442
+            },
+            "input_timestamp_bounds": [
+              1374175800,
+              1374863394
+            ],
+            "target_timestamp_bounds": [
+              1374178866,
+              1374863394
+            ],
+            "lazy_index_ram_mb": 0.759,
+            "avoided_dense_x_ram_mb": 194.28
+          },
+          "test": {
+            "split": "test",
+            "window_config": "s2pe_causal_512",
+            "window_length": 512,
+            "mode": "endpoint",
+            "target_offset": 511,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 125785,
+            "per_target_valid_labels": {
+              "fridge": 122729,
+              "ac_1": 11269,
+              "ac_2": 10301,
+              "laptop": 64516,
+              "television": 17246,
+              "water_filter": 109639
+            },
+            "input_timestamp_bounds": [
+              1374867000,
+              1375716798
+            ],
+            "target_timestamp_bounds": [
+              1374870066,
+              1375716798
+            ],
+            "lazy_index_ram_mb": 0.96,
+            "avoided_dense_x_ram_mb": 245.67
+          }
+        },
+        "ablation_causal_256": {
+          "train": {
+            "split": "train",
+            "window_config": "ablation_causal_256",
+            "window_length": 256,
+            "mode": "endpoint",
+            "target_offset": 255,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 456795,
+            "per_target_valid_labels": {
+              "fridge": 438013,
+              "ac_1": 33367,
+              "ac_2": 46079,
+              "laptop": 240521,
+              "television": 36105,
+              "water_filter": 72655
+            },
+            "input_timestamp_bounds": [
+              1371061800,
+              1374172194
+            ],
+            "target_timestamp_bounds": [
+              1371063330,
+              1374172194
+            ],
+            "lazy_index_ram_mb": 3.485,
+            "avoided_dense_x_ram_mb": 446.09
+          },
+          "val": {
+            "split": "val",
+            "window_config": "ablation_causal_256",
+            "window_length": 256,
+            "mode": "endpoint",
+            "target_offset": 255,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 105634,
+            "per_target_valid_labels": {
+              "fridge": 99188,
+              "ac_1": 5108,
+              "ac_2": 3721,
+              "laptop": 41665,
+              "television": 14366,
+              "water_filter": 94983
+            },
+            "input_timestamp_bounds": [
+              1374175800,
+              1374863394
+            ],
+            "target_timestamp_bounds": [
+              1374177330,
+              1374863394
+            ],
+            "lazy_index_ram_mb": 0.806,
+            "avoided_dense_x_ram_mb": 103.16
+          },
+          "test": {
+            "split": "test",
+            "window_config": "ablation_causal_256",
+            "window_length": 256,
+            "mode": "endpoint",
+            "target_offset": 255,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 130168,
+            "per_target_valid_labels": {
+              "fridge": 126799,
+              "ac_1": 11660,
+              "ac_2": 10361,
+              "laptop": 65787,
+              "television": 17526,
+              "water_filter": 113508
+            },
+            "input_timestamp_bounds": [
+              1374867000,
+              1375716798
+            ],
+            "target_timestamp_bounds": [
+              1374868530,
+              1375716798
+            ],
+            "lazy_index_ram_mb": 0.993,
+            "avoided_dense_x_ram_mb": 127.12
+          }
+        },
+        "ablation_causal_1024": {
+          "train": {
+            "split": "train",
+            "window_config": "ablation_causal_1024",
+            "window_length": 1024,
+            "mode": "endpoint",
+            "target_offset": 1023,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 401334,
+            "per_target_valid_labels": {
+              "fridge": 385846,
+              "ac_1": 26633,
+              "ac_2": 39115,
+              "laptop": 205896,
+              "television": 31394,
+              "water_filter": 62256
+            },
+            "input_timestamp_bounds": [
+              1371064872,
+              1374172194
+            ],
+            "target_timestamp_bounds": [
+              1371071010,
+              1374172194
+            ],
+            "lazy_index_ram_mb": 3.062,
+            "avoided_dense_x_ram_mb": 1567.71
+          },
+          "val": {
+            "split": "val",
+            "window_config": "ablation_causal_1024",
+            "window_length": 1024,
+            "mode": "endpoint",
+            "target_offset": 1023,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 89365,
+            "per_target_valid_labels": {
+              "fridge": 83370,
+              "ac_1": 5002,
+              "ac_2": 3604,
+              "laptop": 35135,
+              "television": 12159,
+              "water_filter": 80415
+            },
+            "input_timestamp_bounds": [
+              1374175800,
+              1374863394
+            ],
+            "target_timestamp_bounds": [
+              1374181938,
+              1374863394
+            ],
+            "lazy_index_ram_mb": 0.682,
+            "avoided_dense_x_ram_mb": 349.08
+          },
+          "test": {
+            "split": "test",
+            "window_config": "ablation_causal_1024",
+            "window_length": 1024,
+            "mode": "endpoint",
+            "target_offset": 1023,
+            "stride": 1,
+            "mask_mode": "direct_only",
+            "num_valid_windows": 118316,
+            "per_target_valid_labels": {
+              "fridge": 115790,
+              "ac_1": 10629,
+              "ac_2": 9656,
+              "laptop": 61553,
+              "television": 16638,
+              "water_filter": 102980
+            },
+            "input_timestamp_bounds": [
+              1374867000,
+              1375716798
+            ],
+            "target_timestamp_bounds": [
+              1374873138,
+              1375716798
+            ],
+            "lazy_index_ram_mb": 0.903,
+            "avoided_dense_x_ram_mb": 462.17
+          }
+        }
+      },
+      "with_inferred_off": {
+        "s2p_midpoint_599": {
+          "train": {
+            "split": "train",
+            "window_config": "s2p_midpoint_599",
+            "window_length": 599,
+            "mode": "midpoint",
+            "target_offset": 299,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 437275,
+            "per_target_valid_labels": {
+              "fridge": 412115,
+              "ac_1": 393062,
+              "ac_2": 280005,
+              "laptop": 224734,
+              "television": 34439,
+              "water_filter": 67541
+            },
+            "input_timestamp_bounds": [
+              1371064872,
+              1374172194
+            ],
+            "target_timestamp_bounds": [
+              1371066666,
+              1374170400
+            ],
+            "lazy_index_ram_mb": 3.336,
+            "avoided_dense_x_ram_mb": 999.17
+          },
+          "val": {
+            "split": "val",
+            "window_config": "s2p_midpoint_599",
+            "window_length": 599,
+            "mode": "midpoint",
+            "target_offset": 299,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 97735,
+            "per_target_valid_labels": {
+              "fridge": 91171,
+              "ac_1": 57759,
+              "ac_2": 43963,
+              "laptop": 37944,
+              "television": 13597,
+              "water_filter": 87647
+            },
+            "input_timestamp_bounds": [
+              1374175800,
+              1374863394
+            ],
+            "target_timestamp_bounds": [
+              1374177594,
+              1374861600
+            ],
+            "lazy_index_ram_mb": 0.746,
+            "avoided_dense_x_ram_mb": 223.32
+          },
+          "test": {
+            "split": "test",
+            "window_config": "s2p_midpoint_599",
+            "window_length": 599,
+            "mode": "midpoint",
+            "target_offset": 299,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 126386,
+            "per_target_valid_labels": {
+              "fridge": 121530,
+              "ac_1": 122718,
+              "ac_2": 63525,
+              "laptop": 63762,
+              "television": 16541,
+              "water_filter": 108734
+            },
+            "input_timestamp_bounds": [
+              1374867000,
+              1375716798
+            ],
+            "target_timestamp_bounds": [
+              1374868794,
+              1375715004
+            ],
+            "lazy_index_ram_mb": 0.964,
+            "avoided_dense_x_ram_mb": 288.79
+          }
+        },
+        "s2pe_causal_512": {
+          "train": {
+            "split": "train",
+            "window_config": "s2pe_causal_512",
+            "window_length": 512,
+            "mode": "endpoint",
+            "target_offset": 511,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 443912,
+            "per_target_valid_labels": {
+              "fridge": 418047,
+              "ac_1": 399727,
+              "ac_2": 283007,
+              "laptop": 228341,
+              "television": 34487,
+              "water_filter": 68746
+            },
+            "input_timestamp_bounds": [
+              1371064872,
+              1374172194
+            ],
+            "target_timestamp_bounds": [
+              1371067938,
+              1374172194
+            ],
+            "lazy_index_ram_mb": 3.387,
+            "avoided_dense_x_ram_mb": 867.02
+          },
+          "val": {
+            "split": "val",
+            "window_config": "s2pe_causal_512",
+            "window_length": 512,
+            "mode": "endpoint",
+            "target_offset": 511,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 99749,
+            "per_target_valid_labels": {
+              "fridge": 93165,
+              "ac_1": 58806,
+              "ac_2": 44797,
+              "laptop": 39370,
+              "television": 13740,
+              "water_filter": 89442
+            },
+            "input_timestamp_bounds": [
+              1374175800,
+              1374863394
+            ],
+            "target_timestamp_bounds": [
+              1374178866,
+              1374863394
+            ],
+            "lazy_index_ram_mb": 0.761,
+            "avoided_dense_x_ram_mb": 194.82
+          },
+          "test": {
+            "split": "test",
+            "window_config": "s2pe_causal_512",
+            "window_length": 512,
+            "mode": "endpoint",
+            "target_offset": 511,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 127778,
+            "per_target_valid_labels": {
+              "fridge": 122729,
+              "ac_1": 123938,
+              "ac_2": 64210,
+              "laptop": 64516,
+              "television": 17246,
+              "water_filter": 109639
+            },
+            "input_timestamp_bounds": [
+              1374867000,
+              1375716798
+            ],
+            "target_timestamp_bounds": [
+              1374870066,
+              1375716798
+            ],
+            "lazy_index_ram_mb": 0.975,
+            "avoided_dense_x_ram_mb": 249.57
+          }
+        },
+        "ablation_causal_256": {
+          "train": {
+            "split": "train",
+            "window_config": "ablation_causal_256",
+            "window_length": 256,
+            "mode": "endpoint",
+            "target_offset": 255,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 465369,
+            "per_target_valid_labels": {
+              "fridge": 438013,
+              "ac_1": 419089,
+              "ac_2": 295784,
+              "laptop": 240521,
+              "television": 36105,
+              "water_filter": 72655
+            },
+            "input_timestamp_bounds": [
+              1371061800,
+              1374172194
+            ],
+            "target_timestamp_bounds": [
+              1371063330,
+              1374172194
+            ],
+            "lazy_index_ram_mb": 3.55,
+            "avoided_dense_x_ram_mb": 454.46
+          },
+          "val": {
+            "split": "val",
+            "window_config": "ablation_causal_256",
+            "window_length": 256,
+            "mode": "endpoint",
+            "target_offset": 255,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 105913,
+            "per_target_valid_labels": {
+              "fridge": 99188,
+              "ac_1": 63683,
+              "ac_2": 49429,
+              "laptop": 41665,
+              "television": 14366,
+              "water_filter": 94983
+            },
+            "input_timestamp_bounds": [
+              1374175800,
+              1374863394
+            ],
+            "target_timestamp_bounds": [
+              1374177330,
+              1374863394
+            ],
+            "lazy_index_ram_mb": 0.808,
+            "avoided_dense_x_ram_mb": 103.43
+          },
+          "test": {
+            "split": "test",
+            "window_config": "ablation_causal_256",
+            "window_length": 256,
+            "mode": "endpoint",
+            "target_offset": 255,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 132173,
+            "per_target_valid_labels": {
+              "fridge": 126799,
+              "ac_1": 128308,
+              "ac_2": 66726,
+              "laptop": 65787,
+              "television": 17526,
+              "water_filter": 113508
+            },
+            "input_timestamp_bounds": [
+              1374867000,
+              1375716798
+            ],
+            "target_timestamp_bounds": [
+              1374868530,
+              1375716798
+            ],
+            "lazy_index_ram_mb": 1.008,
+            "avoided_dense_x_ram_mb": 129.08
+          }
+        },
+        "ablation_causal_1024": {
+          "train": {
+            "split": "train",
+            "window_config": "ablation_causal_1024",
+            "window_length": 1024,
+            "mode": "endpoint",
+            "target_offset": 1023,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 409477,
+            "per_target_valid_labels": {
+              "fridge": 385846,
+              "ac_1": 368704,
+              "ac_2": 260290,
+              "laptop": 205896,
+              "television": 31394,
+              "water_filter": 62256
+            },
+            "input_timestamp_bounds": [
+              1371064872,
+              1374172194
+            ],
+            "target_timestamp_bounds": [
+              1371071010,
+              1374172194
+            ],
+            "lazy_index_ram_mb": 3.124,
+            "avoided_dense_x_ram_mb": 1599.52
+          },
+          "val": {
+            "split": "val",
+            "window_config": "ablation_causal_1024",
+            "window_length": 1024,
+            "mode": "endpoint",
+            "target_offset": 1023,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 89638,
+            "per_target_valid_labels": {
+              "fridge": 83370,
+              "ac_1": 51121,
+              "ac_2": 37624,
+              "laptop": 35135,
+              "television": 12159,
+              "water_filter": 80415
+            },
+            "input_timestamp_bounds": [
+              1374175800,
+              1374863394
+            ],
+            "target_timestamp_bounds": [
+              1374181938,
+              1374863394
+            ],
+            "lazy_index_ram_mb": 0.684,
+            "avoided_dense_x_ram_mb": 350.15
+          },
+          "test": {
+            "split": "test",
+            "window_config": "ablation_causal_1024",
+            "window_length": 1024,
+            "mode": "endpoint",
+            "target_offset": 1023,
+            "stride": 1,
+            "mask_mode": "with_inferred_off",
+            "num_valid_windows": 119948,
+            "per_target_valid_labels": {
+              "fridge": 115790,
+              "ac_1": 116211,
+              "ac_2": 59038,
+              "laptop": 61553,
+              "television": 16638,
+              "water_filter": 102980
+            },
+            "input_timestamp_bounds": [
+              1374867000,
+              1375716798
+            ],
+            "target_timestamp_bounds": [
+              1374873138,
+              1375716798
+            ],
+            "lazy_index_ram_mb": 0.915,
+            "avoided_dense_x_ram_mb": 468.55
+          }
+        }
+      }
+    }
+  },
+  "split_isolation_verification": [
+    {
+      "window_config": "s2p_midpoint_599",
+      "early_split": "train",
+      "later_split": "val",
+      "isolated": true,
+      "actual_input_gap_seconds": 3606,
+      "required_gap_seconds": 3600
+    },
+    {
+      "window_config": "s2p_midpoint_599",
+      "early_split": "val",
+      "later_split": "test",
+      "isolated": true,
+      "actual_input_gap_seconds": 3606,
+      "required_gap_seconds": 3600
+    },
+    {
+      "window_config": "s2pe_causal_512",
+      "early_split": "train",
+      "later_split": "val",
+      "isolated": true,
+      "actual_input_gap_seconds": 3606,
+      "required_gap_seconds": 3600
+    },
+    {
+      "window_config": "s2pe_causal_512",
+      "early_split": "val",
+      "later_split": "test",
+      "isolated": true,
+      "actual_input_gap_seconds": 3606,
+      "required_gap_seconds": 3600
+    },
+    {
+      "window_config": "ablation_causal_256",
+      "early_split": "train",
+      "later_split": "val",
+      "isolated": true,
+      "actual_input_gap_seconds": 3606,
+      "required_gap_seconds": 3600
+    },
+    {
+      "window_config": "ablation_causal_256",
+      "early_split": "val",
+      "later_split": "test",
+      "isolated": true,
+      "actual_input_gap_seconds": 3606,
+      "required_gap_seconds": 3600
+    },
+    {
+      "window_config": "ablation_causal_1024",
+      "early_split": "train",
+      "later_split": "val",
+      "isolated": true,
+      "actual_input_gap_seconds": 3606,
+      "required_gap_seconds": 3600
+    },
+    {
+      "window_config": "ablation_causal_1024",
+      "early_split": "val",
+      "later_split": "test",
+      "isolated": true,
+      "actual_input_gap_seconds": 3606,
+      "required_gap_seconds": 3600
+    }
+  ],
+  "daily_skew_csv": "reports/preprocessing_daily_skew.csv",
+  "performance": {
+    "total_elapsed_seconds": 86.148,
+    "stage_timings_seconds": {
+      "stage1_clean_channels_s": 33.666,
+      "stage2_align_and_resample_s": 2.021,
+      "stage3_chronological_split_s": 0.036,
+      "stage4_quality_control_s": 43.819,
+      "stage5_6_stats_and_scaler_s": 0.361,
+      "stage7_save_processed_npz_s": 2.193,
+      "stage8_window_audit_s": 4.03
+    },
+    "peak_process_rss_mb": 869.8,
+    "process_rss_snapshots_mb": {
+      "start": 66.2,
+      "after_stage1_clean": 292.2,
+      "after_stage2_resample": 215.41,
+      "after_stage4_qc": 313.94,
+      "end": 346.7
+    }
+  }
+}
